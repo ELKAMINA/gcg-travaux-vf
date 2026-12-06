@@ -93,4 +93,16 @@ export const projects: Project[] = ['Sagarbe', 'Hoka', 'UGG', 'Deckers', 'UGG', 
   }),
 )
 
-export const clients = ['Sagarbe', 'UGG', 'Bluespace', 'Hoka', 'Deckers']
+/**
+ * Logos du bandeau « Ils nous ont fait confiance ».
+ * Pour ajouter un client : déposer son logo détouré (PNG transparent) dans public/clients/
+ * et indiquer `ratio` = largeur / hauteur de l'image (sert à égaliser les tailles).
+ */
+export const clients = [
+  { name: 'Sagarbe Facility Services', logo: '/clients/sagarbe.png', ratio: 4.278 },
+  { name: 'UGG', logo: '/clients/ugg.png', ratio: 2.162 },
+  { name: 'Bluespace', logo: '/clients/bluespace.png', ratio: 4.908 },
+  { name: 'HOKA', logo: '/clients/hoka.png', ratio: 3.609 },
+  { name: 'Deckers Brands', logo: '/clients/deckers.png', ratio: 3.556 },
+  { name: 'CaixaBank', logo: '/clients/caixabank.png', ratio: 5.042 },
+]

@@ -42,7 +42,7 @@
   --shadow-brand-lg: 0 10px 24px rgb(103 156 70 / 0.4);
 
   /* Animations */
-  --animate-marquee: marquee 22s linear infinite;
+  --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
   --animate-fade-up: fade-up 0.6s ease-out both;
 
   @keyframes marquee {
