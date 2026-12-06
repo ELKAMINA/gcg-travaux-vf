@@ -22,7 +22,11 @@ export type ClientWorkInfo = {
 export const clientWorksInfo: ClientWorkInfo[] = [
   // Exemple : { slug: 'sagarbe', sector: 'Facility management', description: 'Maintenance des locaux…' },
   { slug: 'sagarbe', title: 'Travaux de rénovation de bureaux' },
-  { slug: 'ugg' },
+  {
+    slug: 'ugg',
+    title:
+      'Travaux de rénovation et révision annuelle de l’installation électrique et des issues de secours',
+  },
   { slug: 'bluespace' },
   { slug: 'hoka' },
   { slug: 'deckers' },

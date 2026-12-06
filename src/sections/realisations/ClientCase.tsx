@@ -36,22 +36,23 @@ export function ClientCase({
       className="scroll-mt-24 rounded-card border border-line bg-white p-4 shadow-card sm:p-6 lg:p-8"
     >
       <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-4 sm:items-center sm:gap-5">
-          <div className="flex h-16 w-28 shrink-0 items-center justify-center rounded-2xl bg-surface text-body ring-1 ring-line sm:h-20 sm:w-36">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 sm:gap-x-5 sm:gap-y-1.5">
+          <div className="flex h-14 w-24 shrink-0 items-center justify-center rounded-2xl bg-surface text-body ring-1 ring-line sm:row-span-2 sm:h-20 sm:w-36">
             <ClientLogo name={name} logo={logo} ratio={ratio} base="44px" decorative />
           </div>
-          <div className="min-w-0">
-            <div className="mb-1.5 flex flex-wrap items-center gap-2">
-              <Badge variant="soft">Entreprise</Badge>
-              <span className="text-sm font-semibold text-body/80">
-                {title ? name : sector}
-                {title && sector && <span className="font-medium text-body/60"> · {sector}</span>}
-              </span>
-            </div>
-            <h3 id={`${slug}-title`} className="text-xl font-extrabold text-body sm:text-2xl">
-              {title ?? name}
-            </h3>
+          <div className="flex flex-wrap items-center gap-2 sm:self-end">
+            <Badge variant="soft">Entreprise</Badge>
+            <span className="text-sm font-semibold text-body/80">
+              {title ? name : sector}
+              {title && sector && <span className="font-medium text-body/60"> · {sector}</span>}
+            </span>
           </div>
+          <h3
+            id={`${slug}-title`}
+            className="col-span-2 text-xl font-extrabold text-balance text-body sm:col-span-1 sm:col-start-2 sm:self-start sm:text-2xl"
+          >
+            {title ?? name}
+          </h3>
         </div>
         <Button
           variant="outline"
