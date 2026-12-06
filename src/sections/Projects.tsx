@@ -20,7 +20,9 @@ export function Projects({ cardVariant = 'overlay', max = 6 }: ProjectsProps) {
       return {
         key: c.slug,
         title: c.name,
-        description: photos.length ? `${photos.length} photos` : 'Photos à venir',
+        description: photos.length
+          ? [c.title, `${photos.length} photos`].filter(Boolean).join(' · ')
+          : 'Photos à venir',
         image: photos[0]?.src,
         logo: c,
         category: 'Entreprise',

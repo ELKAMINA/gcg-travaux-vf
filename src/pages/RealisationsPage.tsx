@@ -171,7 +171,13 @@ export function RealisationsPage() {
                 <ClientCase
                   key={w.slug}
                   {...w}
-                  onOpen={(index) => setViewer({ photos: w.photos, index, title: w.name })}
+                  onOpen={(index) =>
+                    setViewer({
+                      photos: w.photos,
+                      index,
+                      title: w.title ? `${w.name} — ${w.title}` : w.name,
+                    })
+                  }
                 />
               ))}
             </div>

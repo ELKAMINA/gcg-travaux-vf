@@ -8,18 +8,20 @@ import { clients } from './content'
  *    `particuliers` pour les travaux chez les particuliers). Rien d'autre à faire pour les photos.
  * 2. Nouveau client ? Ajoutez son logo dans `src/data/content.ts` (liste `clients`),
  *    créez son dossier de photos, puis ajoutez une ligne ci-dessous.
- * 3. `sector` et `description` sont facultatifs.
+ * 3. `title` (intitulé du chantier), `sector` et `description` sont facultatifs.
  */
 export type ClientWorkInfo = {
   /** Nom du dossier de photos et ancre de la page (/realisations#slug) */
   slug: string
+  /** Intitulé du chantier, affiché comme titre du bloc (sinon : nom du client) */
+  title?: string
   sector?: string
   description?: string
 }
 
 export const clientWorksInfo: ClientWorkInfo[] = [
   // Exemple : { slug: 'sagarbe', sector: 'Facility management', description: 'Maintenance des locaux…' },
-  { slug: 'sagarbe' },
+  { slug: 'sagarbe', title: 'Travaux de rénovation de bureaux' },
   { slug: 'ugg' },
   { slug: 'bluespace' },
   { slug: 'hoka' },
