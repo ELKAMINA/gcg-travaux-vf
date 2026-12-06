@@ -16,11 +16,10 @@ export const quoteCta = { label: 'Demander un devis', href: '/contact' }
  * Les demandes du formulaire sont envoyées à `email` (service FormSubmit, voir src/lib/contact.ts).
  */
 export const contact = {
-  // ⚠️ Adresse de test : remplacer par l'adresse de l'entreprise.
-  email: 'elkhattabi.amina@gmail.com',
-  // ⚠️ Numéro provisoire : remplacer par le vrai numéro (format affiché et format international).
-  phone: '06 00 00 00 00',
-  phoneHref: 'tel:+33600000000',
+  email: 'gcg.travaux@gmail.com',
+  /** Format affiché */
+  phone: '06 16 50 36 96',
+  phoneHref: 'tel:+33616503696',
   availability: 'Assistance 24/7, 7 jours sur 7',
 }
 
