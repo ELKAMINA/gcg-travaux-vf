@@ -10,12 +10,12 @@ export function Hero({ title, subtitle, background }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative flex min-h-[min(600px,calc(100svh-4rem))] items-center justify-center overflow-hidden bg-ink bg-cover bg-center text-white sm:min-h-[480px] md:h-[60vh]"
+      className="relative flex min-h-[min(600px,calc(100svh-4rem))] items-center justify-center overflow-hidden bg-ink bg-cover bg-center text-white sm:min-h-[480px] md:min-h-[60vh]"
       style={{ backgroundImage: `url("${background}")` }}
     >
       <div className="absolute inset-0 bg-black/55" />
       <div className="relative z-10 flex flex-col items-center px-4 py-16 text-center md:px-16">
-        <h1 className="mb-6 animate-fade-up text-[30px] leading-tight font-extrabold tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-[56px]">
+        <h1 className="mb-6 max-w-5xl animate-fade-up text-2xl leading-snug font-extrabold tracking-tight text-balance sm:text-3xl md:text-4xl lg:text-5xl lg:leading-tight">
           {title}
         </h1>
         <p className="mb-8 max-w-prose animate-fade-up text-[15px] text-balance text-gray-300 [animation-delay:120ms] sm:text-base lg:max-w-none">
