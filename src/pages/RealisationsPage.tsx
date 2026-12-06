@@ -9,12 +9,12 @@ import { Eyebrow } from '../components/ui/Eyebrow'
 import { SectionHeader } from '../components/ui/SectionHeader'
 import { SmartLink } from '../components/ui/SmartLink'
 import { quoteCta } from '../data/content'
-import { clientWorks, realisationsPage as page } from '../data/realisations'
+import { clientWorks, photoGroups, realisationsPage as page } from '../data/realisations'
 import { cn } from '../lib/cn'
 import { getPhotos, showExamplePhotos, type Photo } from '../lib/photos'
 import { ClientCase } from '../sections/realisations/ClientCase'
 
-type Filter = 'tous' | 'entreprises' | 'particuliers'
+type Filter = string // 'tous', 'entreprises' ou le slug d'un groupe de photos
 type Viewer = { photos: Photo[]; index: number; title: string } | null
 
 export function RealisationsPage() {
@@ -28,11 +28,14 @@ export function RealisationsPage() {
         .filter((c) => c.photos.length > 0),
     [],
   )
-  const particuliers = useMemo(
-    () => getPhotos('particuliers', 'Réalisation chez un particulier'),
+  const groups = useMemo(
+    () =>
+      photoGroups
+        .map((g) => ({ ...g, photos: getPhotos(g.slug, g.label) }))
+        .filter((g) => g.photos.length > 0),
     [],
   )
-  const totalPhotos = works.reduce((n, w) => n + w.photos.length, 0) + particuliers.length
+  const totalPhotos = [...works, ...groups].reduce((n, w) => n + w.photos.length, 0)
 
   useEffect(() => {
     document.title = `${page.title} — GCG Maintenance`
@@ -42,14 +45,12 @@ export function RealisationsPage() {
   }, [])
 
   const tabs: { id: Filter; label: string; count: number }[] = [
-    { id: 'tous', label: 'Tous', count: works.length + (particuliers.length ? 1 : 0) },
+    { id: 'tous', label: 'Tous', count: works.length + groups.length },
     { id: 'entreprises', label: 'Entreprises', count: works.length },
-    ...(particuliers.length
-      ? [{ id: 'particuliers' as const, label: 'Particuliers', count: particuliers.length }]
-      : []),
+    ...groups.map((g) => ({ id: g.slug, label: g.tab ?? g.label, count: g.photos.length })),
   ]
-  const showCompanies = filter !== 'particuliers' && works.length > 0
-  const showPrivate = filter !== 'entreprises' && particuliers.length > 0
+  const showCompanies = (filter === 'tous' || filter === 'entreprises') && works.length > 0
+  const visibleGroups = groups.filter((g) => filter === 'tous' || filter === g.slug)
 
   return (
     <>
@@ -101,7 +102,7 @@ export function RealisationsPage() {
       </section>
 
       <Container className="py-10 md:py-16">
-        {works.length === 0 && particuliers.length === 0 && (
+        {works.length === 0 && groups.length === 0 && (
           <p className="py-16 text-center text-lg text-body">Nos photos arrivent très bientôt.</p>
         )}
 
@@ -113,7 +114,7 @@ export function RealisationsPage() {
                 <li key={w.slug}>
                   <SmartLink
                     href={`#${w.slug}`}
-                    onClick={() => setFilter((f) => (f === 'particuliers' ? 'tous' : f))}
+                    onClick={() => setFilter((f) => (f === 'entreprises' ? f : 'tous'))}
                     className="flex h-14 w-32 items-center justify-center rounded-2xl border border-line bg-white text-body shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200 hover:text-brand-500 hover:shadow-card focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none sm:w-36"
                   >
                     <ClientLogo name={w.name} logo={w.logo} ratio={w.ratio} base="36px" />
@@ -129,7 +130,7 @@ export function RealisationsPage() {
           <div
             role="group"
             aria-label="Filtrer les réalisations"
-            className="sticky top-[4.5rem] z-30 mx-auto mb-10 flex w-fit max-w-full gap-0.5 rounded-full border border-line bg-white/95 p-1 shadow-card backdrop-blur sm:gap-1 md:top-24"
+            className="sticky top-[4.5rem] z-30 mx-auto mb-10 flex w-fit max-w-full [scrollbar-width:none] gap-0.5 overflow-x-auto rounded-full border border-line bg-white/95 p-1 shadow-card backdrop-blur sm:gap-1 md:top-24"
           >
             {tabs.map((t) => (
               <button
@@ -138,7 +139,7 @@ export function RealisationsPage() {
                 aria-pressed={filter === t.id}
                 onClick={() => setFilter(t.id)}
                 className={cn(
-                  'flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-bold whitespace-nowrap transition focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none sm:gap-2 sm:px-5 sm:text-sm',
+                  'flex shrink-0 items-center gap-1 rounded-full px-3 py-2 text-[13px] font-bold whitespace-nowrap transition focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none sm:gap-2 sm:px-5 sm:text-sm',
                   filter === t.id
                     ? 'bg-brand-500 text-white shadow-brand'
                     : 'text-body hover:bg-brand-50',
@@ -147,7 +148,7 @@ export function RealisationsPage() {
                 {t.label}
                 <span
                   className={cn(
-                    'rounded-full px-1.5 text-xs tabular-nums',
+                    'hidden rounded-full px-1.5 text-xs tabular-nums sm:inline',
                     filter === t.id ? 'bg-white/25' : 'bg-surface',
                   )}
                 >
@@ -184,29 +185,30 @@ export function RealisationsPage() {
           </section>
         )}
 
-        {showPrivate && (
+        {visibleGroups.map((g) => (
           <section
-            id="particuliers"
-            aria-labelledby="particuliers-title"
+            key={g.slug}
+            id={g.slug}
+            aria-labelledby={`${g.slug}-title`}
             className="mb-16 scroll-mt-24"
           >
             <SectionHeader
-              id="particuliers-title"
-              eyebrow={page.particuliers.eyebrow}
-              title={page.particuliers.title}
+              id={`${g.slug}-title`}
+              eyebrow={g.label}
+              title={g.title}
               className="mb-4"
             />
-            <p className="mx-auto mb-8 max-w-2xl text-center text-lg text-body/80">
-              {page.particuliers.text}
+            <p className="mx-auto mb-8 max-w-2xl text-center text-lg text-balance text-body/80">
+              {g.text}
             </p>
             <MasonryGallery
-              photos={particuliers}
+              photos={g.photos}
               onOpen={(index) =>
-                setViewer({ photos: particuliers, index, title: page.particuliers.eyebrow })
+                setViewer({ photos: g.photos, index, title: `${g.label} — ${g.summary}` })
               }
             />
           </section>
-        )}
+        ))}
 
         {/* Appel à l'action */}
         <section className="relative overflow-hidden rounded-card bg-body px-6 py-12 text-center text-white sm:px-12 md:py-16">

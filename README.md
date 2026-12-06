@@ -54,10 +54,11 @@ Chaque composant a son fichier `*.stories.tsx` à côté de lui.
 npm run photos
 ```
 
-| Dossier                                                       | Contenu                                  |
-| ------------------------------------------------------------- | ---------------------------------------- |
-| `sagarbe`, `ugg`, `bluespace`, `hoka`, `deckers`, `caixabank` | Photos de chaque client entreprise       |
-| `particuliers`                                                | Photos des travaux chez les particuliers |
+| Dossier                                                       | Contenu                                        |
+| ------------------------------------------------------------- | ---------------------------------------------- |
+| `sagarbe`, `ugg`, `bluespace`, `hoka`, `deckers`, `caixabank` | Photos de chaque client entreprise             |
+| `particuliers`                                                | Photos des travaux chez les particuliers       |
+| `renovation`                                                  | Autres travaux (maçonnerie, réseaux, cloisons) |
 
 - Les photos sont détectées automatiquement et triées par nom de fichier (`01.jpg`, `02.jpg`…). La première sert de couverture.
 - `npm run photos` redimensionne (1600 px max) et convertit en WebP : une photo de téléphone de 4 Mo passe à ~200 Ko.
@@ -68,7 +69,7 @@ npm run photos
 un dossier de photos, une ligne dans `clientWorksInfo` (`src/data/realisations.ts`). Secteur et description sont facultatifs.
 
 **Composants** : `ClientCase` (bloc client), `BentoGallery` (mosaïque 1 à 5 vignettes, « +N »),
-`MasonryGallery` (colonnes, particuliers), `Lightbox` (plein écran : flèches, Échap, balayage, miniatures),
+`MasonryGallery` (colonnes, particuliers et rénovation générale ; groupes définis dans `photoGroups`), `Lightbox` (plein écran : flèches, Échap, balayage, miniatures),
 `ClientLogo` (logo monochrome à taille harmonisée), `SmartLink` (liens internes sans rechargement).
 
 Netlify : `public/_redirects` renvoie toutes les URL vers l'application (sinon `/realisations` donnerait une erreur 404).

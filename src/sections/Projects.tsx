@@ -2,7 +2,7 @@ import { ProjectCard } from '../components/cards/ProjectCard'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { SectionHeader } from '../components/ui/SectionHeader'
-import { clientWorks } from '../data/realisations'
+import { clientWorks, photoGroups } from '../data/realisations'
 import { getPhotos } from '../lib/photos'
 
 export type ProjectsProps = {
@@ -13,35 +13,43 @@ export type ProjectsProps = {
 
 /** Aperçu des réalisations sur l'accueil : une carte par client, vers la page /realisations. */
 export function Projects({ cardVariant = 'overlay', max = 6 }: ProjectsProps) {
-  const particuliers = getPhotos('particuliers', 'Particuliers')
-  const cards = [
-    ...clientWorks.map((c) => {
-      const photos = getPhotos(c.slug, c.name)
-      return {
-        key: c.slug,
-        title: c.name,
-        description: photos.length
-          ? [c.title, `${photos.length} photos`].filter(Boolean).join(' · ')
-          : 'Photos à venir',
-        image: photos[0]?.src,
-        logo: c,
-        category: 'Entreprise',
-        href: `/realisations#${c.slug}`,
-      }
-    }),
-    ...(particuliers.length
+  const clientCards = clientWorks.map((c) => {
+    const photos = getPhotos(c.slug, c.name)
+    return {
+      key: c.slug,
+      hasPhotos: photos.length > 0,
+      title: c.name,
+      description: photos.length
+        ? [c.title, `${photos.length} photos`].filter(Boolean).join(' · ')
+        : 'Photos à venir',
+      image: photos[0]?.src,
+      logo: c,
+      category: 'Entreprise',
+      href: `/realisations#${c.slug}`,
+    }
+  })
+  const groupCards = photoGroups.flatMap((g) => {
+    const photos = getPhotos(g.slug, g.label)
+    return photos.length
       ? [
           {
-            key: 'particuliers',
-            title: 'Particuliers',
-            description: `${particuliers.length} photos`,
-            image: particuliers[0].src,
+            key: g.slug,
+            hasPhotos: true,
+            title: g.label,
+            description: `${g.summary} · ${photos.length} photos`,
+            image: photos[0].src,
             logo: undefined,
-            category: 'Particulier',
-            href: '/realisations#particuliers',
+            category: g.category,
+            href: `/realisations#${g.slug}`,
           },
         ]
-      : []),
+      : []
+  })
+  // Ordre : clients avec photos, puis particuliers / rénovation, puis clients « photos à venir ».
+  const cards = [
+    ...clientCards.filter((c) => c.hasPhotos),
+    ...groupCards,
+    ...clientCards.filter((c) => !c.hasPhotos),
   ].slice(0, max)
 
   return (
@@ -69,7 +77,7 @@ export function Projects({ cardVariant = 'overlay', max = 6 }: ProjectsProps) {
         >
           {cards.map(({ key, ...card }) => (
             <li key={key} className="w-[82%] shrink-0 snap-start sm:w-auto">
-              <ProjectCard {...card} variant={cardVariant} className="h-full" />
+              <ProjectCard {...omitHasPhotos(card)} variant={cardVariant} className="h-full" />
             </li>
           ))}
         </ul>
@@ -79,4 +87,10 @@ export function Projects({ cardVariant = 'overlay', max = 6 }: ProjectsProps) {
       </Container>
     </section>
   )
+}
+
+function omitHasPhotos<T extends { hasPhotos: boolean }>(card: T): Omit<T, 'hasPhotos'> {
+  const rest: Partial<T> = { ...card }
+  delete rest.hasPhotos
+  return rest as Omit<T, 'hasPhotos'>
 }

@@ -38,16 +38,49 @@ export const realisationsPage = {
   title: 'Nos travaux réalisés',
   intro:
     'Maintenance, propreté et petits travaux : découvrez quelques-unes de nos interventions pour les entreprises et les particuliers.',
-  particuliers: {
-    eyebrow: 'Particuliers',
-    title: 'Chez nos clients particuliers',
-    text: 'Entretien, rénovation et plomberie : des interventions soignées, comme chez nous.',
-  },
   cta: {
     title: 'Un projet ou un besoin de maintenance ?',
     text: 'Décrivez-nous votre besoin, nous vous répondons rapidement avec un devis.',
   },
 }
+
+/**
+ * Groupes de photos sans logo client, affichés après les entreprises.
+ * Dossier : `src/assets/realisations/<slug>/`. Un groupe sans photo est masqué.
+ */
+export type PhotoGroup = {
+  slug: string
+  /** Libellé court : filtre, carte d'accueil, visionneuse */
+  label: string
+  /** Libellé du filtre, si plus court que `label` */
+  tab?: string
+  /** Badge de la carte d'accueil */
+  category: string
+  /** Sous-titre de la carte d'accueil (avant le nombre de photos) */
+  summary: string
+  title: string
+  text: string
+}
+
+export const photoGroups: PhotoGroup[] = [
+  {
+    slug: 'particuliers',
+    label: 'Particuliers',
+    category: 'Particulier',
+    summary: 'Rénovation d’appartement',
+    title: 'Chez nos clients particuliers',
+    text: 'Salle de bain, peinture, sols et menuiseries : un appartement rénové de A à Z, avant et après.',
+  },
+  {
+    slug: 'renovation',
+    label: 'Rénovation générale',
+    tab: 'Rénovation',
+    category: 'Travaux',
+    summary: 'Maçonnerie, réseaux et cloisons',
+    title: 'Rénovation générale',
+    text: 'Montage de murs et de cloisons, reprise de fondations, pose de canalisations : des chantiers menés de bout en bout.',
+  },
+]
 
 /** Clients + infos de la page, assemblés (logo, nom, secteur…). */
 export const clientWorks = clientWorksInfo.flatMap((info) => {
