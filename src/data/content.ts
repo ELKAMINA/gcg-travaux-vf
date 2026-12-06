@@ -63,7 +63,7 @@ export const services: Service[] = [
     key: 'plomberie',
     title: 'Plomberie',
     description:
-      'Nos spécialistes en plomberie interviennent rapidement pour l’installation, la réparation et l’entretien de vos réseaux sanitaires.',
+      'Nos spécialistes interviennent rapidement pour l’installation, la réparation et l’entretien de vos réseaux sanitaires.',
     icon: 'plumbing',
     image: '/plomberie.webp',
   },
