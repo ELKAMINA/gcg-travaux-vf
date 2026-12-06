@@ -1,26 +1,24 @@
+import { Route, Routes } from 'react-router'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
-import {
-  clients,
-  hero,
-  navLinks,
-  projects,
-  quoteCta,
-  services,
-  servicesIntro,
-} from './data/content'
-import { Hero } from './sections/Hero'
-import { Projects } from './sections/Projects'
-import { Services } from './sections/Services'
+import { ScrollManager } from './components/layout/ScrollManager'
+import { clients, navLinks, quoteCta } from './data/content'
+import { ContactPage } from './pages/ContactPage'
+import { HomePage } from './pages/HomePage'
+import { RealisationsPage } from './pages/RealisationsPage'
 
 export default function App() {
   return (
     <>
+      <ScrollManager />
       <Navbar links={navLinks} cta={quoteCta} />
       <main>
-        <Hero {...hero} />
-        <Services {...servicesIntro} services={services} />
-        <Projects projects={projects} />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/realisations" element={<RealisationsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
       </main>
       <Footer clients={clients} />
     </>

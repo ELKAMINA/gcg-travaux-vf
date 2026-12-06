@@ -2,6 +2,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'reac
 import { cva, type VariantProps } from 'class-variance-authority'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '../../lib/cn'
+import { SmartLink } from './SmartLink'
 
 const buttonVariants = cva(
   [
@@ -18,12 +19,12 @@ const buttonVariants = cva(
           'bg-brand-500 text-white shadow-brand hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-brand-lg',
         /** Action secondaire posée sur une image ou un fond sombre */
         light:
-          'border border-white/70 bg-white/10 text-white backdrop-blur-sm hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-ink',
+          'border border-white/70 bg-white/10 text-white backdrop-blur-sm hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-body',
         /** Action secondaire sur fond clair */
         outline:
-          'border-2 border-brand-500 text-brand-600 hover:-translate-y-0.5 hover:bg-brand-500 hover:text-white',
+          'border-2 border-brand-500 text-brand-500 hover:-translate-y-0.5 hover:bg-brand-500 hover:text-white',
         /** Lien d'action discret : « Voir tous » */
-        link: 'rounded-md text-brand-600 hover:text-brand-700',
+        link: 'rounded-md text-brand-500 hover:text-brand-600',
       },
       size: {
         sm: 'h-9 px-4 text-sm',
@@ -80,9 +81,12 @@ export function Button({
 
   if (rest.href !== undefined) {
     return (
-      <a className={classes} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
+      <SmartLink
+        className={classes}
+        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })}
+      >
         {content}
-      </a>
+      </SmartLink>
     )
   }
   const { type = 'button', ...buttonRest } = rest as ButtonHTMLAttributes<HTMLButtonElement>

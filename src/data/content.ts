@@ -4,19 +4,37 @@
  */
 
 export const navLinks = [
-  { label: 'Accueil', href: '#home' },
-  { label: 'Nos services', href: '#services' },
-  { label: 'Nos travaux', href: '#projects' },
+  { label: 'Accueil', href: '/' },
+  { label: 'Nos services', href: '/#services' },
+  { label: 'Nos travaux', href: '/realisations' },
 ] as const
 
-export const quoteCta = { label: 'Demander un devis', href: '#contact' }
+export const quoteCta = { label: 'Demander un devis', href: '/contact' }
+
+/**
+ * Coordonnées affichées sur la page Contact et dans le pied de page.
+ * Les demandes du formulaire sont envoyées à `email` (service FormSubmit, voir src/lib/contact.ts).
+ */
+export const contact = {
+  email: 'gcg.travaux@gmail.com',
+  /** Format affiché */
+  phone: '06 16 50 36 96',
+  phoneHref: 'tel:+33616503696',
+  availability: 'Assistance 24/7, 7 jours sur 7',
+}
 
 export const hero = {
-  title: 'Votre partenaire fiable pour la rénovation, le nettoyage et la plomberie.',
-  subtitle:
-    'Nous fournissons des services professionnels adaptés aux besoins des bureaux et des particuliers pour transformer et entretenir vos espaces.',
+  /** Slogan du logo, affiché dans l'étiquette au-dessus du titre */
+  tagline: 'Maintenance & propreté pour entreprises et bureaux',
+  title:
+    'Nous assurons la maintenance de vos installations pour qu’elles durent plus longtemps et fonctionnent mieux.',
+  /** Partie du titre mise en valeur en vert (doit figurer telle quelle dans `title`) */
+  titleHighlight: 'la maintenance de vos installations',
+  subtitle: 'Bureaux, commerces et particuliers\u00a0: des professionnels à votre service.',
+  /** Points forts affichés sous les boutons */
+  highlights: ['Assistance 24/7', 'Intervention rapide', 'Entreprises & particuliers'],
   background: '/hero_services.gif',
-}
+} as const
 
 export const servicesIntro = {
   eyebrow: 'Services',
@@ -57,7 +75,7 @@ export const services: Service[] = [
     key: 'plomberie',
     title: 'Plomberie',
     description:
-      'Nos spécialistes en plomberie interviennent rapidement pour l’installation, la réparation et l’entretien de vos réseaux sanitaires.',
+      'Nos spécialistes interviennent rapidement pour l’installation, la réparation et l’entretien de vos réseaux sanitaires.',
     icon: 'plumbing',
     image: '/plomberie.webp',
   },
@@ -71,20 +89,21 @@ export const services: Service[] = [
   },
 ]
 
-export type Project = {
-  title: string
-  description: string
-  image: string
-  category?: string
-}
-
-// TODO : remplacer les photos d'exemple (picsum.photos) et les descriptions par les vrais chantiers.
-export const projects: Project[] = ['Sagarbe', 'Hoka', 'UGG', 'Deckers', 'UGG', 'Bluespace'].map(
-  (title, i) => ({
-    title,
-    description: 'Description du projet',
-    image: `https://picsum.photos/seed/pg-${i}/600/450`,
-  }),
-)
-
-export const clients = ['Sagarbe', 'UGG', 'Bluespace', 'Hoka', 'Deckers']
+/**
+ * Logos du bandeau « Ils nous ont fait confiance ».
+ * Pour ajouter un client : déposer son logo détouré (PNG transparent) dans public/clients/
+ * et indiquer `ratio` = largeur / hauteur de l'image (sert à égaliser les tailles).
+ */
+export const clients = [
+  {
+    slug: 'sagarbe',
+    name: 'Sagarbe Facility Services',
+    logo: '/clients/sagarbe.png',
+    ratio: 4.278,
+  },
+  { slug: 'ugg', name: 'UGG', logo: '/clients/ugg.png', ratio: 2.162 },
+  { slug: 'bluespace', name: 'Bluespace', logo: '/clients/bluespace.png', ratio: 4.908 },
+  { slug: 'hoka', name: 'HOKA', logo: '/clients/hoka.png', ratio: 3.609 },
+  { slug: 'deckers', name: 'Deckers Brands', logo: '/clients/deckers.png', ratio: 3.556 },
+  { slug: 'caixabank', name: 'CaixaBank', logo: '/clients/caixabank.png', ratio: 5.042 },
+]

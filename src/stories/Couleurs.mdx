@@ -10,37 +10,37 @@ Déclarées dans `src/styles/index.css` (bloc `@theme`). Chaque couleur devient 
 <ColorPalette>
   <ColorItem
     title="brand"
-    subtitle="Vert de marque — 400 et 500 = couleurs d'origine"
+    subtitle="Vert du logo — 500 = #679c46"
     colors={{
-      50: '#f3f9ef',
-      100: '#e4f2db',
-      200: '#c9e5b7',
-      300: '#a7d48d',
-      400: '#85c466',
-      500: '#6ba34f',
-      600: '#558a3c',
-      700: '#436d30',
-      800: '#37572a',
-      900: '#2e4824',
+      50: '#f4f9f0',
+      100: '#e6f2de',
+      200: '#cde3bf',
+      300: '#a6cc8e',
+      400: '#85b766',
+      500: '#679c46',
+      600: '#538137',
+      700: '#43662e',
+      800: '#365026',
+      900: '#2a3e1e',
     }}
   />
   <ColorItem
     title="neutres"
-    subtitle="ink, body, line, surface"
-    colors={{ ink: '#0b1220', body: '#585856', line: '#eef2f7', surface: '#f7f9f6' }}
+    subtitle="body, ink, line, surface"
+    colors={{ body: '#072515', ink: '#0b1220', line: '#eef2f7', surface: '#f7f9f6' }}
   />
 </ColorPalette>
 
 ## Usages
 
-| Token       | Usage                                                              |
-| ----------- | ------------------------------------------------------------------ |
-| `brand-500` | Fond des boutons principaux, pied de page                          |
-| `brand-600` | Survol des boutons, liens, sur-titres (meilleur contraste que 400) |
-| `brand-400` | Pastilles d'icône, badge 24/7, accents décoratifs                  |
-| `ink`       | Titres de cartes, texte fort                                       |
-| `body`      | Texte courant et titres de section                                 |
-| `line`      | Bordures et séparateurs                                            |
-| `surface`   | Fond de la section Réalisations                                    |
+| Token                    | Usage                                                                                         |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| `brand-500`              | **Le vert de la marque (#679c46)** : boutons, liens, sur-titres, icônes, badges, pied de page |
+| `brand-600`              | Survol des boutons et des liens uniquement                                                    |
+| `brand-50` à `brand-300` | Fonds clairs, bordures au survol, anneaux de focus                                            |
+| `body`                   | **Tous les textes** sur fond clair : titres, paragraphes, menu — rgb(7, 37, 21)               |
+| `ink`                    | Voiles sombres posés sur les photos (hero, cartes projet), jamais pour du texte               |
+| `line`                   | Bordures et séparateurs                                                                       |
+| `surface`                | Fond de la section Réalisations                                                               |
 
-> ⚠️ Du texte blanc sur `brand-400` n'est pas assez contrasté pour du texte courant. Réservez-le aux icônes.
+> ⚠️ Contraste du vert #679c46 sur blanc : 3,3:1. Suffisant pour les boutons et les textes en gras ≥ 18 px ; pour un petit texte vert sur fond blanc, préférez le gras.

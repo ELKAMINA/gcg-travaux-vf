@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import App from '../App'
-import { hero, projects, services, servicesIntro } from '../data/content'
+import { hero, services, servicesIntro } from '../data/content'
 import { Hero } from './Hero'
 import { Projects } from './Projects'
 import { Services } from './Services'
@@ -18,9 +18,9 @@ export const ServicesSection: Story = {
   name: 'Services',
   render: () => <Services {...servicesIntro} services={services} />,
 }
-export const ProjetsOverlay: Story = { render: () => <Projects projects={projects} /> }
+export const ProjetsOverlay: Story = { render: () => <Projects /> }
 export const ProjetsClassique: Story = {
-  render: () => <Projects projects={projects} cardVariant="classic" />,
+  render: () => <Projects cardVariant="classic" />,
 }
 export const PageComplete: Story = { name: 'Page complète', render: () => <App /> }
 export const PageMobile: Story = {

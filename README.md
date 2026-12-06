@@ -46,6 +46,34 @@ Chaque composant a son fichier `*.stories.tsx` à côté de lui.
 - **Pas de couleurs en dur** ni de classes Tailwind par défaut (`green-500`) : utiliser les tokens.
 - Vérifier l'onglet **Accessibility** de Storybook (addon a11y) avant de valider.
 
+## Page « Nos réalisations » (/realisations)
+
+**Ajouter des photos** : déposez-les dans `src/assets/realisations/<dossier>/`, puis lancez :
+
+```bash
+npm run photos
+```
+
+| Dossier                               | Contenu                                        |
+| ------------------------------------- | ---------------------------------------------- |
+| `sagarbe`, `ugg`, `hoka`, `caixabank` | Photos de chaque client entreprise             |
+| `particuliers`                        | Photos des travaux chez les particuliers       |
+| `renovation`                          | Autres travaux (maçonnerie, réseaux, cloisons) |
+
+- Les photos sont détectées automatiquement et triées par nom de fichier (`01.jpg`, `02.jpg`…). La première sert de couverture.
+- `npm run photos` redimensionne (1600 px max) et convertit en WebP : une photo de téléphone de 4 Mo passe à ~200 Ko.
+- Un client sans photo n'apparaît pas sur la page (sur l'accueil, son logo remplace la photo).
+- Pendant `npm run dev` et dans Storybook, des **photos d'exemple** remplissent les dossiers vides. Jamais sur le site en ligne.
+
+**Ajouter un client** : logo détouré dans `public/clients/`, une ligne dans `clients` (`src/data/content.ts`),
+un dossier de photos, une ligne dans `clientWorksInfo` (`src/data/realisations.ts`). Secteur et description sont facultatifs.
+
+**Composants** : `ClientCase` (bloc client), `BentoGallery` (mosaïque 1 à 5 vignettes, « +N »),
+`MasonryGallery` (colonnes, particuliers et rénovation générale ; groupes définis dans `photoGroups`), `Lightbox` (plein écran : flèches, Échap, balayage, miniatures),
+`ClientLogo` (logo monochrome à taille harmonisée), `SmartLink` (liens internes sans rechargement).
+
+Netlify : `public/_redirects` renvoie toutes les URL vers l'application (sinon `/realisations` donnerait une erreur 404).
+
 ## Responsive
 
 Points de rupture Tailwind (approche _mobile first_ : la classe sans préfixe vaut pour le mobile) :
@@ -76,3 +104,10 @@ Dans Storybook, les stories « Page complète — mobile / tablette » et le sé
 - Remplacer les photos d'exemple des projets (`picsum.photos`) et les « Description du projet » dans `src/data/content.ts`.
 - Le bouton « Demander un devis » pointe vers `#contact` (pied de page) : brancher un formulaire ou un lien `mailto:`.
 - `hero_services.gif` pèse 1 Mo : une vidéo MP4/WebM en boucle serait plus légère.
+
+## Page « Demander un devis » (`/contact`)
+
+- Coordonnées (téléphone, e-mail, disponibilité) : objet `contact` dans `src/data/content.ts`.
+- Les demandes sont envoyées par e-mail via [FormSubmit](https://formsubmit.co), sans serveur (`src/lib/contact.ts`).
+  À la première demande, FormSubmit envoie un e-mail « Activate Form » à l'adresse `contact.email` : cliquer une fois sur le lien suffit.
+- Composants : `ContactForm`, `Field`, `Input`, `Select`, `Textarea` (`src/components/forms/`), visibles dans Storybook (envoi simulé).

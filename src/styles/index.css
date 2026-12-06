@@ -13,21 +13,22 @@
   /* Typographie */
   --font-sans: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
 
-  /* Vert de marque — 400 et 500 sont les deux verts du site d'origine */
-  --color-brand-50: #f3f9ef;
-  --color-brand-100: #e4f2db;
-  --color-brand-200: #c9e5b7;
-  --color-brand-300: #a7d48d;
-  --color-brand-400: #85c466;
-  --color-brand-500: #6ba34f;
-  --color-brand-600: #558a3c;
-  --color-brand-700: #436d30;
-  --color-brand-800: #37572a;
-  --color-brand-900: #2e4824;
+  /* Vert de marque — 500 = vert du logo (#679c46), couleur de tous les éléments verts.
+     Les autres nuances (même teinte) servent aux survols, fonds clairs et anneaux de focus. */
+  --color-brand-50: #f4f9f0;
+  --color-brand-100: #e6f2de;
+  --color-brand-200: #cde3bf;
+  --color-brand-300: #a6cc8e;
+  --color-brand-400: #85b766;
+  --color-brand-500: #679c46;
+  --color-brand-600: #538137;
+  --color-brand-700: #43662e;
+  --color-brand-800: #365026;
+  --color-brand-900: #2a3e1e;
 
   /* Neutres */
-  --color-ink: #0b1220; /* texte fort, titres sur fond clair */
-  --color-body: #585856; /* texte courant, titres de section */
+  --color-body: rgb(7 37 21); /* #072515 — couleur unique de tous les textes sur fond clair */
+  --color-ink: #0b1220; /* voiles sombres sur les photos (pas pour du texte) */
   --color-line: #eef2f7; /* bordures, séparateurs */
   --color-surface: #f7f9f6; /* fond de section alternatif */
 
@@ -37,11 +38,11 @@
   /* Ombres */
   --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 4px 16px rgb(11 18 32 / 0.06);
   --shadow-card-hover: 0 2px 4px rgb(11 18 32 / 0.04), 0 18px 40px rgb(11 18 32 / 0.12);
-  --shadow-brand: 0 4px 10px rgb(133 196 102 / 0.3);
-  --shadow-brand-lg: 0 10px 24px rgb(107 163 79 / 0.4);
+  --shadow-brand: 0 4px 10px rgb(103 156 70 / 0.3);
+  --shadow-brand-lg: 0 10px 24px rgb(103 156 70 / 0.4);
 
   /* Animations */
-  --animate-marquee: marquee 22s linear infinite;
+  --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
   --animate-fade-up: fade-up 0.6s ease-out both;
 
   @keyframes marquee {
@@ -70,7 +71,7 @@
     scroll-padding-top: 4.5rem; /* hauteur de la barre de navigation collante */
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-white font-sans text-body antialiased;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
