@@ -1,15 +1,7 @@
-import { Building2, Check, Clock, SprayCan, Wrench } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { Check } from 'lucide-react'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
-import { IconBadge } from '../components/ui/IconBadge'
 import { Logo } from '../components/ui/Logo'
-
-const tradeIcons: Record<string, ReactNode> = {
-  wrench: <Wrench />,
-  building: <Building2 />,
-  cleaning: <SprayCan />,
-}
 
 export type HeroProps = {
   tagline: string
@@ -17,7 +9,6 @@ export type HeroProps = {
   titleHighlight?: string
   subtitle: string
   highlights: readonly string[]
-  trades: readonly { icon: string; label: string }[]
   background: string
 }
 
@@ -40,7 +31,6 @@ export function Hero({
   titleHighlight,
   subtitle,
   highlights,
-  trades,
   background,
 }: HeroProps) {
   return (
@@ -55,14 +45,14 @@ export function Hero({
       <Container className="grid items-center gap-12 py-16 sm:py-20 lg:min-h-[600px] lg:grid-cols-[1.5fr_1fr] lg:gap-12 lg:py-20">
         {/* Colonne texte */}
         <div className="max-w-2xl lg:max-w-none">
-          <p className="inline-flex animate-fade-up items-center gap-2.5 rounded-2xl bg-white/10 py-1.5 pr-4 pl-1.5 text-xs font-semibold text-white/90 ring-1 ring-white/20 backdrop-blur sm:rounded-full sm:text-sm">
+          <p className="inline-flex animate-fade-up items-center gap-2.5 rounded-2xl bg-white/10 py-1.5 pr-4 pl-1.5 text-xs font-semibold text-white/90 ring-1 ring-white/20 backdrop-blur sm:rounded-full sm:text-sm lg:hidden">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white p-1">
               <img src="/logo-gcg-mark.webp" alt="" width={300} height={180} className="w-full" />
             </span>
             {tagline}
           </p>
 
-          <h1 className="mt-6 animate-fade-up text-[26px] leading-snug font-extrabold tracking-tight text-pretty [animation-delay:80ms] sm:text-3xl md:text-4xl lg:text-[38px] lg:leading-[1.2] xl:text-[42px]">
+          <h1 className="mt-6 animate-fade-up text-[26px] leading-snug font-extrabold tracking-tight text-pretty [animation-delay:80ms] sm:text-3xl md:text-4xl lg:mt-0 lg:text-5xl lg:leading-[1.12] xl:text-[54px]">
             <HighlightedTitle title={title} highlight={titleHighlight} />
           </h1>
 
@@ -91,36 +81,17 @@ export function Hero({
           </ul>
         </div>
 
-        {/* Carte de marque : ordinateur uniquement */}
-        <div className="relative hidden animate-fade-up [animation-delay:200ms] lg:block">
-          <div className="rounded-[1.75rem] bg-white/95 p-7 pb-12 text-ink shadow-2xl ring-1 ring-white/60 backdrop-blur xl:p-8 xl:pb-12">
-            <Logo variant="full" className="mx-auto block w-52 xl:w-60" />
-            <div className="my-6 h-px bg-gradient-to-r from-transparent via-brand-300 to-transparent" />
-            <ul className="grid grid-cols-3 gap-3">
-              {trades.map((t) => (
-                <li
-                  key={t.label}
-                  className="flex flex-col items-center gap-2 rounded-2xl bg-brand-50 px-2 py-4 text-center ring-1 ring-brand-100"
-                >
-                  <span className="text-brand-600 [&>svg]:size-6" aria-hidden>
-                    {tradeIcons[t.icon]}
-                  </span>
-                  <span className="text-xs font-bold">{t.label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Badge flottant */}
-          <div className="absolute -bottom-7 -left-6 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-ink shadow-card-hover ring-1 ring-line xl:-left-8">
-            <IconBadge className="ring-0">
-              <Clock />
-            </IconBadge>
-            <div className="leading-tight">
-              <p className="text-sm font-extrabold">Assistance 24/7</p>
-              <p className="text-xs text-body">Signalez un incident via l’app</p>
-            </div>
-          </div>
+        {/* Logo version claire, fond transparent : ordinateur uniquement */}
+        <div className="relative hidden animate-fade-up justify-center [animation-delay:200ms] lg:flex">
+          <div
+            aria-hidden
+            className="absolute inset-[12%] -z-10 rounded-full bg-brand-400/25 blur-3xl"
+          />
+          <Logo
+            variant="full"
+            tone="light"
+            className="w-full max-w-[340px] drop-shadow-2xl xl:max-w-[380px]"
+          />
         </div>
       </Container>
     </section>

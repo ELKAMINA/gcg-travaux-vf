@@ -6,7 +6,12 @@ export type LogoProps = {
    * `full` : logo complet (emblème + « Maintenance — Global Service »), pour le hero.
    */
   variant?: 'header' | 'full'
-  /** `full` uniquement : pose le logo sur une carte blanche pour les fonds sombres ou photos. */
+  /**
+   * `full` uniquement. `dark` : version d'origine, pour fond clair.
+   * `light` : texte éclairci, avec slogan et pictogrammes, fond transparent, pour fond sombre ou photo.
+   */
+  tone?: 'dark' | 'light'
+  /** `full` uniquement : pose le logo sur une carte blanche (alternative à `tone="light"`). */
   framed?: boolean
   /** Lien de retour à l'accueil (header). Sans `href`, le logo n'est pas cliquable. */
   href?: string
@@ -15,7 +20,13 @@ export type LogoProps = {
 
 const NAME = 'GCG Maintenance — Global Service'
 
-export function Logo({ variant = 'header', framed = false, href, className }: LogoProps) {
+export function Logo({
+  variant = 'header',
+  tone = 'dark',
+  framed = false,
+  href,
+  className,
+}: LogoProps) {
   const content =
     variant === 'header' ? (
       <span className="flex items-center gap-2.5">
@@ -45,10 +56,10 @@ export function Logo({ variant = 'header', framed = false, href, className }: Lo
         )}
       >
         <img
-          src="/logo-gcg.webp"
+          src={tone === 'light' ? '/logo-gcg-light.webp' : '/logo-gcg.webp'}
           alt={href ? '' : NAME}
-          width={480}
-          height={388}
+          width={tone === 'light' ? 560 : 480}
+          height={tone === 'light' ? 575 : 388}
           fetchPriority="high"
           className="h-auto w-full"
         />
