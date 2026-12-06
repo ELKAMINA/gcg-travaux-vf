@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Fondations/Ombres et effets" />
+
+# Ombres, rayons et animations
+
+<div className="not-prose flex flex-wrap gap-8 py-6">
+  <div className="flex size-40 items-center justify-center rounded-card bg-white text-sm shadow-card">
+    shadow-card
+  </div>
+  <div className="flex size-40 items-center justify-center rounded-card bg-white text-sm shadow-card-hover">
+    shadow-card-hover
+  </div>
+  <div className="flex size-40 items-center justify-center rounded-card bg-brand-500 text-sm text-white shadow-brand">
+    shadow-brand
+  </div>
+  <div className="flex size-40 items-center justify-center rounded-card bg-brand-500 text-sm text-white shadow-brand-lg">
+    shadow-brand-lg
+  </div>
+</div>
+
+| Token             | Valeur  | Usage               |
+| ----------------- | ------- | ------------------- |
+| `rounded-card`    | 1.25rem | Toutes les cartes   |
+| `rounded-full`    | —       | Boutons, badges     |
+| `animate-fade-up` | 0.6 s   | Apparition du hero  |
+| `animate-marquee` | 22 s    | Bandeau des clients |
+
+Les animations sont désactivées automatiquement si l'utilisateur a activé « Réduire les animations » dans son système.
+
+## Survol des éléments interactifs
+
+- **Boutons** : légère élévation (`-translate-y-0.5`) + ombre plus forte + flèche qui glisse.
+- **Cartes** : élévation, zoom doux de la photo, barre verte (services) ou flèche qui pivote (projets).
+- **Focus clavier** : anneau vert `ring-4 ring-brand-300/60` sur tous les éléments cliquables.

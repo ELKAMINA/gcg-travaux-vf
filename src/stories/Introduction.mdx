@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# Design system — GCG Global Services
+
+Ce Storybook regroupe tous les éléments visuels du site. Utilisez-le pour **voir**, **tester** et **faire évoluer** les composants sans lancer le site complet.
+
+## Organisation
+
+| Dossier                 | Rôle                                                     | Exemples                                      |
+| ----------------------- | -------------------------------------------------------- | --------------------------------------------- |
+| `src/styles/index.css`  | **Design tokens** (couleurs, ombres, rayons, animations) | `--color-brand-500`, `--shadow-card`          |
+| `src/components/ui`     | **Atomes** réutilisables partout                         | `Button`, `Badge`, `Eyebrow`, `SectionHeader` |
+| `src/components/cards`  | **Cartes**                                               | `ServiceCard`, `ProjectCard`                  |
+| `src/components/layout` | **Structure de page**                                    | `Navbar`, `Footer`                            |
+| `src/sections`          | **Sections** de la page d'accueil                        | `Hero`, `Services`, `Projects`                |
+| `src/data/content.ts`   | **Textes et images**                                     | services, projets, clients                    |
+
+## Règles d'or
+
+1. **Jamais de couleur en dur** (`#6ba34f`, `text-green-600`) : utilisez les tokens (`bg-brand-500`, `text-body`).
+2. **Un composant = une story.** Toute nouvelle variante doit avoir sa story.
+3. **Le contenu reste dans `data/content.ts`**, les composants ne contiennent pas de texte métier.
+4. **Accessibilité** : vérifiez l'onglet _Accessibility_ de chaque story (addon a11y).
+5. Pour fusionner des classes, utilisez `cn()` (`src/lib/cn.ts`) ; pour les variantes, `cva`.

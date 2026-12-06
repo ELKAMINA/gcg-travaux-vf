@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/*
+ * ===========================================================
+ *  DESIGN TOKENS — GCG Global Services
+ *  Source unique de vérité : toutes les couleurs, ombres,
+ *  rayons et animations du site sont déclarés ici et
+ *  deviennent des classes Tailwind (bg-brand-500, shadow-card…).
+ * ===========================================================
+ */
+@theme {
+  /* Typographie */
+  --font-sans: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Vert de marque — 400 et 500 sont les deux verts du site d'origine */
+  --color-brand-50: #f3f9ef;
+  --color-brand-100: #e4f2db;
+  --color-brand-200: #c9e5b7;
+  --color-brand-300: #a7d48d;
+  --color-brand-400: #85c466;
+  --color-brand-500: #6ba34f;
+  --color-brand-600: #558a3c;
+  --color-brand-700: #436d30;
+  --color-brand-800: #37572a;
+  --color-brand-900: #2e4824;
+
+  /* Neutres */
+  --color-ink: #0b1220; /* texte fort, titres sur fond clair */
+  --color-body: #585856; /* texte courant, titres de section */
+  --color-line: #eef2f7; /* bordures, séparateurs */
+  --color-surface: #f7f9f6; /* fond de section alternatif */
+
+  /* Rayons */
+  --radius-card: 1.25rem;
+
+  /* Ombres */
+  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 4px 16px rgb(11 18 32 / 0.06);
+  --shadow-card-hover: 0 2px 4px rgb(11 18 32 / 0.04), 0 18px 40px rgb(11 18 32 / 0.12);
+  --shadow-brand: 0 4px 10px rgb(133 196 102 / 0.3);
+  --shadow-brand-lg: 0 10px 24px rgb(107 163 79 / 0.4);
+
+  /* Animations */
+  --animate-marquee: marquee 22s linear infinite;
+  --animate-fade-up: fade-up 0.6s ease-out both;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem; /* hauteur de la barre de navigation collante */
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

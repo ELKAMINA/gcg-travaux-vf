@@ -1,0 +1,23 @@
+import { Meta, Typeset } from '@storybook/addon-docs/blocks'
+
+<Meta title="Fondations/Typographie" />
+
+# Typographie
+
+Police : **Inter Variable** (paquet `@fontsource-variable/inter`, servie par le site, sans Google Fonts).
+
+| Élément               | Classes                                                            |
+| --------------------- | ------------------------------------------------------------------ |
+| Titre hero (h1)       | `text-[30px] md:text-[56px] font-extrabold tracking-tight`         |
+| Titre de section (h2) | `text-4xl md:text-6xl font-bold tracking-tight text-body`          |
+| Titre de carte (h3)   | `text-xl md:text-2xl font-extrabold`                               |
+| Intro de section      | `text-lg md:text-[22px] font-light`                                |
+| Sur-titre             | `<Eyebrow>` : `text-xs font-extrabold uppercase tracking-[0.12em]` |
+| Texte courant         | `text-base text-body`                                              |
+
+<Typeset
+  fontFamily="Inter Variable"
+  fontSizes={[12, 14, 16, 20, 24, 36, 56]}
+  fontWeight={700}
+  sampleText="Rénovation, nettoyage et plomberie"
+/>
