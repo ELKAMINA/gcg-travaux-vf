@@ -26,21 +26,21 @@ Déclarées dans `src/styles/index.css` (bloc `@theme`). Chaque couleur devient 
   />
   <ColorItem
     title="neutres"
-    subtitle="ink, body, line, surface"
-    colors={{ ink: '#0b1220', body: '#585856', line: '#eef2f7', surface: '#f7f9f6' }}
+    subtitle="body, ink, line, surface"
+    colors={{ body: '#072515', ink: '#0b1220', line: '#eef2f7', surface: '#f7f9f6' }}
   />
 </ColorPalette>
 
 ## Usages
 
-| Token       | Usage                                                              |
-| ----------- | ------------------------------------------------------------------ |
-| `brand-500` | Fond des boutons principaux, pied de page                          |
-| `brand-600` | Survol des boutons, liens, sur-titres (meilleur contraste que 400) |
-| `brand-400` | Pastilles d'icône, badge 24/7, accents décoratifs                  |
-| `ink`       | Titres de cartes, texte fort                                       |
-| `body`      | Texte courant et titres de section                                 |
-| `line`      | Bordures et séparateurs                                            |
-| `surface`   | Fond de la section Réalisations                                    |
+| Token       | Usage                                                                           |
+| ----------- | ------------------------------------------------------------------------------- |
+| `brand-500` | Fond des boutons principaux, pied de page                                       |
+| `brand-600` | Survol des boutons, liens, sur-titres (meilleur contraste que 400)              |
+| `brand-400` | Pastilles d'icône, badge 24/7, accents décoratifs                               |
+| `body`      | **Tous les textes** sur fond clair : titres, paragraphes, menu — rgb(7, 37, 21) |
+| `ink`       | Voiles sombres posés sur les photos (hero, cartes projet), jamais pour du texte |
+| `line`      | Bordures et séparateurs                                                         |
+| `surface`   | Fond de la section Réalisations                                                 |
 
 > ⚠️ Du texte blanc sur `brand-400` n'est pas assez contrasté pour du texte courant. Réservez-le aux icônes.

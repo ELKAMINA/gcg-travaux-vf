@@ -53,7 +53,7 @@ export function Navbar({ links, cta }: NavbarProps) {
 
         <button
           type="button"
-          className="-mr-1 rounded-full p-2.5 text-ink hover:bg-brand-50 focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none md:hidden"
+          className="-mr-1 rounded-full p-2.5 text-body hover:bg-brand-50 focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}

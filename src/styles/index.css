@@ -26,8 +26,8 @@
   --color-brand-900: #2e4824;
 
   /* Neutres */
-  --color-ink: #0b1220; /* texte fort, titres sur fond clair */
-  --color-body: #585856; /* texte courant, titres de section */
+  --color-body: rgb(7 37 21); /* #072515 — couleur unique de tous les textes sur fond clair */
+  --color-ink: #0b1220; /* voiles sombres sur les photos (pas pour du texte) */
   --color-line: #eef2f7; /* bordures, séparateurs */
   --color-surface: #f7f9f6; /* fond de section alternatif */
 
@@ -70,7 +70,7 @@
     scroll-padding-top: 4.5rem; /* hauteur de la barre de navigation collante */
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-white font-sans text-body antialiased;
   }
   @media (prefers-reduced-motion: reduce) {
     html {

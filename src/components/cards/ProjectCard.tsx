@@ -58,7 +58,7 @@ export function ProjectCard({
           )}
         </div>
         <div className="p-5 text-center">
-          <h3 className="text-lg font-extrabold text-ink">{title}</h3>
+          <h3 className="text-lg font-extrabold text-body">{title}</h3>
           <p className="mt-1 text-sm text-body">{description}</p>
         </div>
       </article>
@@ -88,7 +88,7 @@ export function ProjectCard({
       )}
       <span
         aria-hidden
-        className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 backdrop-blur transition-all duration-300 group-hover:rotate-45 group-hover:bg-brand-400 group-hover:text-white group-hover:opacity-100"
+        className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-body opacity-0 backdrop-blur transition-all duration-300 group-hover:rotate-45 group-hover:bg-brand-400 group-hover:text-white group-hover:opacity-100"
       >
         <ArrowUpRight className="size-5" />
       </span>

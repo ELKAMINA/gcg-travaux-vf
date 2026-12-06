@@ -19,8 +19,9 @@ Ce Storybook regroupe tous les éléments visuels du site. Utilisez-le pour **vo
 
 ## Règles d'or
 
-1. **Jamais de couleur en dur** (`#6ba34f`, `text-green-600`) : utilisez les tokens (`bg-brand-500`, `text-body`).
-2. **Un composant = une story.** Toute nouvelle variante doit avoir sa story.
-3. **Le contenu reste dans `data/content.ts`**, les composants ne contiennent pas de texte métier.
-4. **Accessibilité** : vérifiez l'onglet _Accessibility_ de chaque story (addon a11y).
-5. Pour fusionner des classes, utilisez `cn()` (`src/lib/cn.ts`) ; pour les variantes, `cva`.
+1. **Texte : toujours `text-body`** (rgb(7, 37, 21)) sur fond clair, `text-white` sur fond sombre. Pas de gris.
+2. **Jamais de couleur en dur** (`#6ba34f`, `text-green-600`) : utilisez les tokens (`bg-brand-500`, `text-body`).
+3. **Un composant = une story.** Toute nouvelle variante doit avoir sa story.
+4. **Le contenu reste dans `data/content.ts`**, les composants ne contiennent pas de texte métier.
+5. **Accessibilité** : vérifiez l'onglet _Accessibility_ de chaque story (addon a11y).
+6. Pour fusionner des classes, utilisez `cn()` (`src/lib/cn.ts`) ; pour les variantes, `cva`.

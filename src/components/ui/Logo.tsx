@@ -39,7 +39,7 @@ export function Logo({
           className="h-10 w-auto md:h-12"
         />
         <span className="flex flex-col leading-none">
-          <span className="text-[15px] font-extrabold tracking-[0.14em] text-ink uppercase md:text-base">
+          <span className="text-[15px] font-extrabold tracking-[0.14em] text-body uppercase md:text-base">
             Maintenance
           </span>
           <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-brand-600 uppercase md:text-[11px]">
