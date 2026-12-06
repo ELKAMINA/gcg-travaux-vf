@@ -1,4 +1,5 @@
 import { cn } from '../../lib/cn'
+import { SmartLink } from './SmartLink'
 
 export type LogoProps = {
   /**
@@ -69,7 +70,7 @@ export function Logo({
   if (!href) return <span className={cn('inline-block', className)}>{content}</span>
 
   return (
-    <a
+    <SmartLink
       href={href}
       aria-label={`${NAME} — retour à l'accueil`}
       className={cn(
@@ -78,6 +79,6 @@ export function Logo({
       )}
     >
       {content}
-    </a>
+    </SmartLink>
   )
 }

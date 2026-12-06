@@ -13,5 +13,10 @@ const config: StorybookConfig = {
   ],
   framework: '@storybook/react-vite',
   staticDirs: ['../public'],
+  // Photos d'exemple dans Storybook tant que les dossiers de réalisations sont vides
+  viteFinal: (config) => ({
+    ...config,
+    define: { ...config.define, 'import.meta.env.VITE_PHOTOS_EXEMPLE': JSON.stringify('true') },
+  }),
 }
 export default config

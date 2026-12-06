@@ -2,6 +2,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'reac
 import { cva, type VariantProps } from 'class-variance-authority'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '../../lib/cn'
+import { SmartLink } from './SmartLink'
 
 const buttonVariants = cva(
   [
@@ -80,9 +81,12 @@ export function Button({
 
   if (rest.href !== undefined) {
     return (
-      <a className={classes} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
+      <SmartLink
+        className={classes}
+        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })}
+      >
         {content}
-      </a>
+      </SmartLink>
     )
   }
   const { type = 'button', ...buttonRest } = rest as ButtonHTMLAttributes<HTMLButtonElement>

@@ -2,14 +2,46 @@ import { ProjectCard } from '../components/cards/ProjectCard'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { SectionHeader } from '../components/ui/SectionHeader'
-import type { Project } from '../data/content'
+import { clientWorks } from '../data/realisations'
+import { getPhotos } from '../lib/photos'
 
 export type ProjectsProps = {
-  projects: Project[]
   cardVariant?: 'overlay' | 'classic'
+  /** Nombre maximum de cartes sur l'accueil */
+  max?: number
 }
 
-export function Projects({ projects, cardVariant = 'overlay' }: ProjectsProps) {
+/** Aperçu des réalisations sur l'accueil : une carte par client, vers la page /realisations. */
+export function Projects({ cardVariant = 'overlay', max = 6 }: ProjectsProps) {
+  const particuliers = getPhotos('particuliers', 'Particuliers')
+  const cards = [
+    ...clientWorks.map((c) => {
+      const photos = getPhotos(c.slug, c.name)
+      return {
+        key: c.slug,
+        title: c.name,
+        description: photos.length ? `${photos.length} photos` : 'Photos à venir',
+        image: photos[0]?.src,
+        logo: c,
+        category: 'Entreprise',
+        href: `/realisations#${c.slug}`,
+      }
+    }),
+    ...(particuliers.length
+      ? [
+          {
+            key: 'particuliers',
+            title: 'Particuliers',
+            description: `${particuliers.length} photos`,
+            image: particuliers[0].src,
+            logo: undefined,
+            category: 'Particulier',
+            href: '/realisations#particuliers',
+          },
+        ]
+      : []),
+  ].slice(0, max)
+
   return (
     <section
       id="projects"
@@ -23,7 +55,7 @@ export function Projects({ projects, cardVariant = 'overlay' }: ProjectsProps) {
           title="Nos récentes réalisations"
           align="split"
           aside={
-            <Button href="#projects" variant="link" withArrow>
+            <Button href="/realisations" variant="link" withArrow>
               Voir tous
             </Button>
           }
@@ -33,9 +65,9 @@ export function Projects({ projects, cardVariant = 'overlay' }: ProjectsProps) {
           aria-label="Projets"
           className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 pt-2 pb-6 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
         >
-          {projects.map((p, i) => (
-            <li key={`${p.title}-${i}`} className="w-[82%] shrink-0 snap-start sm:w-auto">
-              <ProjectCard {...p} variant={cardVariant} className="h-full" />
+          {cards.map(({ key, ...card }) => (
+            <li key={key} className="w-[82%] shrink-0 snap-start sm:w-auto">
+              <ProjectCard {...card} variant={cardVariant} className="h-full" />
             </li>
           ))}
         </ul>

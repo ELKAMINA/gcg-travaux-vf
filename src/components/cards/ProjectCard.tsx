@@ -1,11 +1,15 @@
 import { ArrowUpRight } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import { Badge } from '../ui/Badge'
+import { ClientLogo } from '../ui/ClientLogo'
+import { SmartLink } from '../ui/SmartLink'
 
 export type ProjectCardProps = {
   title: string
   description: string
-  image: string
+  /** Photo de couverture. Sans photo, le logo du client (`logo`) est affiché à la place. */
+  image?: string
+  logo?: { name: string; logo: string; ratio: number }
   /** Type de chantier affiché en étiquette (ex. « Rénovation ») */
   category?: string
   href?: string
@@ -21,6 +25,7 @@ export function ProjectCard({
   title,
   description,
   image,
+  logo,
   category,
   href = '#projects',
   variant = 'overlay',
@@ -28,9 +33,9 @@ export function ProjectCard({
 }: ProjectCardProps) {
   // Lien couvrant toute la carte : une seule cible cliquable et focusable.
   const link = (
-    <a
+    <SmartLink
       href={href}
-      aria-label={`Voir le projet ${title}`}
+      aria-label={`Voir les réalisations : ${title}`}
       className="absolute inset-0 z-10 rounded-card focus-visible:ring-4 focus-visible:ring-brand-300/70 focus-visible:outline-none"
     />
   )
@@ -45,12 +50,18 @@ export function ProjectCard({
       >
         {link}
         <div className="relative aspect-[3/2] overflow-hidden">
-          <img
-            src={image}
-            alt=""
-            loading="lazy"
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
+          {image ? (
+            <img
+              src={image}
+              alt=""
+              loading="lazy"
+              className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex size-full items-center justify-center bg-brand-50 text-body">
+              {logo && <ClientLogo {...logo} base="56px" decorative />}
+            </div>
+          )}
           {category && (
             <Badge variant="glass" className="absolute top-3 left-3">
               {category}
@@ -73,12 +84,18 @@ export function ProjectCard({
       )}
     >
       {link}
-      <img
-        src={image}
-        alt=""
-        loading="lazy"
-        className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 group-hover:scale-110"
-      />
+      {image ? (
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+      ) : (
+        <div className="absolute inset-0 -z-10 flex items-center justify-center bg-gradient-to-br from-brand-50 to-brand-200 pb-16 text-body">
+          {logo && <ClientLogo {...logo} base="64px" decorative />}
+        </div>
+      )}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent transition-opacity duration-300 group-hover:from-ink/90" />
 
       {category && (

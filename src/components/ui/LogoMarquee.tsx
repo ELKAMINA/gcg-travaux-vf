@@ -1,7 +1,9 @@
 import type { CSSProperties } from 'react'
 import { cn } from '../../lib/cn'
+import { ClientLogo } from './ClientLogo'
 
 export type LogoItem = {
+  slug?: string
   name: string
   /** Logo détouré (PNG transparent) : seule sa forme est utilisée, la couleur vient du texte */
   logo: string
@@ -31,22 +33,10 @@ export function LogoMarquee({ items, secondsPerItem = 5, className }: LogoMarque
     >
       {items.map((item) => (
         <li key={`${item.name}-${copy}`} className="shrink-0 px-6 sm:px-10">
-          <span
-            role="img"
-            aria-label={copy === 0 ? item.name : undefined}
-            className="block bg-current opacity-90 transition-opacity duration-200 hover:opacity-100"
-            style={{
-              height: `calc(var(--logo-base) / ${Math.sqrt(item.ratio).toFixed(3)})`,
-              aspectRatio: item.ratio,
-              maskImage: `url("${item.logo}")`,
-              WebkitMaskImage: `url("${item.logo}")`,
-              maskSize: 'contain',
-              WebkitMaskSize: 'contain',
-              maskRepeat: 'no-repeat',
-              WebkitMaskRepeat: 'no-repeat',
-              maskPosition: 'center',
-              WebkitMaskPosition: 'center',
-            }}
+          <ClientLogo
+            {...item}
+            decorative={copy > 0}
+            className="opacity-90 transition-opacity duration-200 hover:opacity-100"
           />
         </li>
       ))}

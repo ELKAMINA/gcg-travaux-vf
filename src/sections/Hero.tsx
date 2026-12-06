@@ -64,7 +64,7 @@ export function Hero({
             <Button href="#services" size="lg" withArrow>
               Nos services
             </Button>
-            <Button href="#projects" size="lg" variant="light">
+            <Button href="/realisations" size="lg" variant="light">
               Nos travaux réalisés
             </Button>
           </div>
