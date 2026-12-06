@@ -10,7 +10,7 @@ const preview: Preview = {
         light: { name: 'Blanc', value: '#ffffff' },
         surface: { name: 'Surface', value: '#f7f9f6' },
         dark: { name: 'Sombre', value: '#0b1220' },
-        brand: { name: 'Vert', value: '#6ba34f' },
+        brand: { name: 'Vert', value: '#679c46' },
       },
     },
     a11y: { test: 'todo' },

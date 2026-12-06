@@ -7,7 +7,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        solid: 'bg-brand-400 text-body',
+        solid: 'bg-brand-500 text-body',
         soft: 'bg-brand-50 text-brand-700 ring-1 ring-brand-200 ring-inset',
         glass: 'bg-white/90 text-body shadow-sm backdrop-blur',
       },

@@ -88,7 +88,7 @@ export function ProjectCard({
       )}
       <span
         aria-hidden
-        className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-body opacity-0 backdrop-blur transition-all duration-300 group-hover:rotate-45 group-hover:bg-brand-400 group-hover:text-white group-hover:opacity-100"
+        className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-body opacity-0 backdrop-blur transition-all duration-300 group-hover:rotate-45 group-hover:bg-brand-500 group-hover:text-white group-hover:opacity-100"
       >
         <ArrowUpRight className="size-5" />
       </span>
@@ -98,7 +98,7 @@ export function ProjectCard({
         <p className="mt-1 text-sm text-white/80">{description}</p>
         <span
           aria-hidden
-          className="mt-3 block h-0.5 w-10 bg-brand-400 transition-all duration-300 group-hover:w-20"
+          className="mt-3 block h-0.5 w-10 bg-brand-500 transition-all duration-300 group-hover:w-20"
         />
       </div>
     </article>

@@ -13,7 +13,7 @@ export function IconBadge({ children, size = 'md', className }: IconBadgeProps) 
     <span
       aria-hidden
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full bg-brand-400 text-white ring-4 ring-white',
+        'inline-flex shrink-0 items-center justify-center rounded-full bg-brand-500 text-white ring-4 ring-white',
         size === 'md' ? 'size-10 [&>svg]:size-5' : 'size-14 [&>svg]:size-7',
         className,
       )}

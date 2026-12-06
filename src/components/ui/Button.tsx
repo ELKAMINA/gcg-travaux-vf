@@ -21,9 +21,9 @@ const buttonVariants = cva(
           'border border-white/70 bg-white/10 text-white backdrop-blur-sm hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-body',
         /** Action secondaire sur fond clair */
         outline:
-          'border-2 border-brand-500 text-brand-600 hover:-translate-y-0.5 hover:bg-brand-500 hover:text-white',
+          'border-2 border-brand-500 text-brand-500 hover:-translate-y-0.5 hover:bg-brand-500 hover:text-white',
         /** Lien d'action discret : « Voir tous » */
-        link: 'rounded-md text-brand-600 hover:text-brand-700',
+        link: 'rounded-md text-brand-500 hover:text-brand-600',
       },
       size: {
         sm: 'h-9 px-4 text-sm',

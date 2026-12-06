@@ -19,7 +19,7 @@ function HighlightedTitle({ title, highlight }: { title: string; highlight?: str
   return (
     <>
       {title.slice(0, i)}
-      <span className="text-brand-400">{highlight}</span>
+      <span className="text-brand-500">{highlight}</span>
       {title.slice(i + highlight.length)}
     </>
   )
@@ -72,7 +72,7 @@ export function Hero({
           <ul className="mt-8 flex animate-fade-up flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-white/85 [animation-delay:320ms]">
             {highlights.map((h) => (
               <li key={h} className="flex items-center gap-2">
-                <span className="flex size-5 items-center justify-center rounded-full bg-brand-400/20 text-brand-300">
+                <span className="flex size-5 items-center justify-center rounded-full bg-brand-500/20 text-brand-500">
                   <Check className="size-3.5" strokeWidth={3} aria-hidden />
                 </span>
                 {h}
@@ -85,7 +85,7 @@ export function Hero({
         <div className="relative hidden animate-fade-up justify-center [animation-delay:200ms] lg:flex">
           <div
             aria-hidden
-            className="absolute inset-[12%] -z-10 rounded-full bg-brand-400/25 blur-3xl"
+            className="absolute inset-[12%] -z-10 rounded-full bg-brand-500/25 blur-3xl"
           />
           <Logo
             variant="full"

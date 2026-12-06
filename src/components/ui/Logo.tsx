@@ -42,7 +42,7 @@ export function Logo({
           <span className="text-[15px] font-extrabold tracking-[0.14em] text-body uppercase md:text-base">
             Maintenance
           </span>
-          <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-brand-600 uppercase md:text-[11px]">
+          <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-brand-500 uppercase md:text-[11px]">
             Global Service
           </span>
         </span>

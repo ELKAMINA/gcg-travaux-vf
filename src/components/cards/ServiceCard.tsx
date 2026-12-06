@@ -54,7 +54,7 @@ export function ServiceCard({
         {href && (
           <a
             href={href}
-            className="mt-1 inline-flex w-fit items-center gap-1.5 rounded text-sm font-bold text-brand-600 after:absolute after:inset-0 hover:text-brand-700 focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none"
+            className="mt-1 inline-flex w-fit items-center gap-1.5 rounded text-sm font-bold text-brand-500 after:absolute after:inset-0 hover:text-brand-600 focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none"
           >
             En savoir plus
             <span className="sr-only"> sur {title}</span>
@@ -67,7 +67,7 @@ export function ServiceCard({
       </div>
       <span
         aria-hidden
-        className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-brand-400 transition-transform duration-300 group-hover:scale-x-100"
+        className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-brand-500 transition-transform duration-300 group-hover:scale-x-100"
       />
     </article>
   )

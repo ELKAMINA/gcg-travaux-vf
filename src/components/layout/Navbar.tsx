@@ -41,7 +41,7 @@ export function Navbar({ links, cta }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className="relative rounded py-1 font-semibold text-body transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand-400 after:transition-transform hover:text-brand-500 hover:after:scale-x-100 focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none"
+              className="relative rounded py-1 font-semibold text-body transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand-500 after:transition-transform hover:text-brand-500 hover:after:scale-x-100 focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none"
             >
               {link.label}
             </a>
