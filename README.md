@@ -54,11 +54,11 @@ Chaque composant a son fichier `*.stories.tsx` à côté de lui.
 npm run photos
 ```
 
-| Dossier                                                       | Contenu                                        |
-| ------------------------------------------------------------- | ---------------------------------------------- |
-| `sagarbe`, `ugg`, `bluespace`, `hoka`, `deckers`, `caixabank` | Photos de chaque client entreprise             |
-| `particuliers`                                                | Photos des travaux chez les particuliers       |
-| `renovation`                                                  | Autres travaux (maçonnerie, réseaux, cloisons) |
+| Dossier                               | Contenu                                        |
+| ------------------------------------- | ---------------------------------------------- |
+| `sagarbe`, `ugg`, `hoka`, `caixabank` | Photos de chaque client entreprise             |
+| `particuliers`                        | Photos des travaux chez les particuliers       |
+| `renovation`                          | Autres travaux (maçonnerie, réseaux, cloisons) |
 
 - Les photos sont détectées automatiquement et triées par nom de fichier (`01.jpg`, `02.jpg`…). La première sert de couverture.
 - `npm run photos` redimensionne (1600 px max) et convertit en WebP : une photo de téléphone de 4 Mo passe à ~200 Ko.

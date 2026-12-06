@@ -27,14 +27,12 @@ export const clientWorksInfo: ClientWorkInfo[] = [
     title:
       'Travaux de rénovation et révision annuelle de l’installation électrique et des issues de secours',
   },
-  { slug: 'bluespace' },
   {
     slug: 'hoka',
     title:
       'Travaux de nettoyage des sols avec des machines professionnelles et traitement des sofas',
   },
-  { slug: 'deckers' },
-  { slug: 'caixabank' },
+  { slug: 'caixabank', title: 'Travaux de rénovation des bureaux et des sanitaires' },
 ]
 
 export const realisationsPage = {

@@ -5,7 +5,7 @@ import { BentoGallery } from './BentoGallery'
 import { Lightbox } from './Lightbox'
 import { MasonryGallery } from './MasonryGallery'
 
-const photos = getPhotos('bluespace', 'Exemple')
+const photos = getPhotos('caixabank', 'Exemple')
 
 function WithLightbox({ count, masonry }: { count: number; masonry?: boolean }) {
   const [index, setIndex] = useState<number | null>(null)

@@ -30,9 +30,7 @@ export const showExamplePhotos =
 const exampleCounts: Record<string, number> = {
   sagarbe: 8,
   ugg: 5,
-  bluespace: 16,
   hoka: 3,
-  deckers: 4,
   caixabank: 12,
   particuliers: 14,
   renovation: 6,
