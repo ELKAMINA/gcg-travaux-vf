@@ -14,8 +14,7 @@ export const quoteCta = { label: 'Demander un devis', href: '#contact' }
 export const hero = {
   title:
     'Notre entreprise est dédiée à la maintenance de vos installations, visant à assurer leurs pérennités et leurs durabilités, tout en améliorant leurs performances et leurs conservations.',
-  subtitle:
-    'Nous fournissons des services professionnels adaptés aux besoins des bureaux et des particuliers pour transformer et entretenir vos espaces.',
+  subtitle: 'Bureaux, commerces et particuliers\u00a0: des professionnels à votre service.',
   background: '/hero_services.gif',
 }
 

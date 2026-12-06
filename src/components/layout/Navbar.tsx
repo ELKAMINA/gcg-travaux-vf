@@ -34,7 +34,7 @@ export function Navbar({ links, cta }: NavbarProps) {
         aria-label="Navigation principale"
         className="flex min-h-16 items-center justify-between px-4 md:min-h-20 lg:px-6"
       >
-        <Logo />
+        <Logo href="#home" />
 
         <div className="hidden items-center gap-6 md:flex lg:gap-8">
           {links.map((link) => (

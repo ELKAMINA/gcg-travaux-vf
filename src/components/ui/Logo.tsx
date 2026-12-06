@@ -1,15 +1,72 @@
 import { cn } from '../../lib/cn'
 
-export function Logo({ className }: { className?: string }) {
+export type LogoProps = {
+  /**
+   * `header` : emblème GCG + nom en texte HTML (net à petite taille, lisible par Google).
+   * `full` : logo complet (emblème + « Maintenance — Global Service »), pour le hero.
+   */
+  variant?: 'header' | 'full'
+  /** `full` uniquement : pose le logo sur une carte blanche pour les fonds sombres ou photos. */
+  framed?: boolean
+  /** Lien de retour à l'accueil (header). Sans `href`, le logo n'est pas cliquable. */
+  href?: string
+  className?: string
+}
+
+const NAME = 'GCG Maintenance — Global Service'
+
+export function Logo({ variant = 'header', framed = false, href, className }: LogoProps) {
+  const content =
+    variant === 'header' ? (
+      <span className="flex items-center gap-2.5">
+        <img
+          src="/logo-gcg-mark.webp"
+          alt=""
+          width={300}
+          height={180}
+          fetchPriority="high"
+          className="h-10 w-auto md:h-12"
+        />
+        <span className="flex flex-col leading-none">
+          <span className="text-[15px] font-extrabold tracking-[0.14em] text-ink uppercase md:text-base">
+            Maintenance
+          </span>
+          <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-brand-600 uppercase md:text-[11px]">
+            Global Service
+          </span>
+        </span>
+      </span>
+    ) : (
+      <span
+        className={cn(
+          'inline-flex',
+          framed &&
+            'rounded-card bg-white/95 p-3 shadow-card-hover ring-1 ring-white/60 backdrop-blur',
+        )}
+      >
+        <img
+          src="/logo-gcg.webp"
+          alt={href ? '' : NAME}
+          width={480}
+          height={388}
+          fetchPriority="high"
+          className="h-auto w-full"
+        />
+      </span>
+    )
+
+  if (!href) return <span className={cn('inline-block', className)}>{content}</span>
+
   return (
-    <a href="#home" aria-label="GCG Global Services — accueil" className={cn('block', className)}>
-      <img
-        src="/logo-gris.png"
-        alt=""
-        width={90}
-        height={70}
-        className="h-14 w-[72px] object-contain object-left opacity-40 transition-opacity duration-200 hover:opacity-100 md:h-[70px] md:w-[90px]"
-      />
+    <a
+      href={href}
+      aria-label={`${NAME} — retour à l'accueil`}
+      className={cn(
+        'inline-block rounded-lg focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none',
+        className,
+      )}
+    >
+      {content}
     </a>
   )
 }

@@ -1,4 +1,5 @@
 import { Button } from '../components/ui/Button'
+import { Logo } from '../components/ui/Logo'
 
 export type HeroProps = {
   title: string
@@ -15,6 +16,7 @@ export function Hero({ title, subtitle, background }: HeroProps) {
     >
       <div className="absolute inset-0 bg-black/55" />
       <div className="relative z-10 flex flex-col items-center px-4 py-16 text-center md:px-16">
+        <Logo variant="full" framed className="mb-6 w-28 animate-fade-up sm:w-32 md:mb-8 md:w-40" />
         <h1 className="mb-6 max-w-5xl animate-fade-up text-2xl leading-snug font-extrabold tracking-tight text-balance sm:text-3xl md:text-4xl lg:text-5xl lg:leading-tight">
           {title}
         </h1>
