@@ -11,7 +11,7 @@ import { SmartLink } from '../components/ui/SmartLink'
 import { quoteCta } from '../data/content'
 import { clientWorks, photoGroups, realisationsPage as page } from '../data/realisations'
 import { cn } from '../lib/cn'
-import { getPhotos, showExamplePhotos, type Photo } from '../lib/photos'
+import { getPhotos, type Photo } from '../lib/photos'
 import { ClientCase } from '../sections/realisations/ClientCase'
 
 type Filter = string // 'tous', 'entreprises' ou le slug d'un groupe de photos
@@ -91,12 +91,6 @@ export function RealisationsPage() {
                 </div>
               ))}
             </dl>
-          )}
-          {showExamplePhotos && (
-            <p className="mt-6 rounded-lg bg-brand-50 px-4 py-2 text-sm text-body ring-1 ring-brand-200">
-              Aperçu : photos d’exemple affichées tant que les dossiers de photos sont vides (jamais
-              sur le site en ligne).
-            </p>
           )}
         </Container>
       </section>

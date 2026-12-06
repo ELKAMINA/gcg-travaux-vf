@@ -104,3 +104,10 @@ Dans Storybook, les stories « Page complète — mobile / tablette » et le sé
 - Remplacer les photos d'exemple des projets (`picsum.photos`) et les « Description du projet » dans `src/data/content.ts`.
 - Le bouton « Demander un devis » pointe vers `#contact` (pied de page) : brancher un formulaire ou un lien `mailto:`.
 - `hero_services.gif` pèse 1 Mo : une vidéo MP4/WebM en boucle serait plus légère.
+
+## Page « Demander un devis » (`/contact`)
+
+- Coordonnées (téléphone, e-mail, disponibilité) : objet `contact` dans `src/data/content.ts`.
+- Les demandes sont envoyées par e-mail via [FormSubmit](https://formsubmit.co), sans serveur (`src/lib/contact.ts`).
+  À la première demande, FormSubmit envoie un e-mail « Activate Form » à l'adresse `contact.email` : cliquer une fois sur le lien suffit.
+- Composants : `ContactForm`, `Field`, `Input`, `Select`, `Textarea` (`src/components/forms/`), visibles dans Storybook (envoi simulé).

@@ -9,7 +9,20 @@ export const navLinks = [
   { label: 'Nos travaux', href: '/realisations' },
 ] as const
 
-export const quoteCta = { label: 'Demander un devis', href: '#contact' }
+export const quoteCta = { label: 'Demander un devis', href: '/contact' }
+
+/**
+ * Coordonnées affichées sur la page Contact et dans le pied de page.
+ * Les demandes du formulaire sont envoyées à `email` (service FormSubmit, voir src/lib/contact.ts).
+ */
+export const contact = {
+  // ⚠️ Adresse de test : remplacer par l'adresse de l'entreprise.
+  email: 'elkhattabi.amina@gmail.com',
+  // ⚠️ Numéro provisoire : remplacer par le vrai numéro (format affiché et format international).
+  phone: '06 00 00 00 00',
+  phoneHref: 'tel:+33600000000',
+  availability: 'Assistance 24/7, 7 jours sur 7',
+}
 
 export const hero = {
   /** Slogan du logo, affiché dans l'étiquette au-dessus du titre */

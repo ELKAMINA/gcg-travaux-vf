@@ -31,6 +31,7 @@ const preview: Preview = {
           'UI',
           'Cartes',
           'Galerie',
+          'Formulaires',
           'Layout',
           'Sections',
           'Pages',
