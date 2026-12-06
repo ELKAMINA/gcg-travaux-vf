@@ -12,11 +12,23 @@ export const navLinks = [
 export const quoteCta = { label: 'Demander un devis', href: '#contact' }
 
 export const hero = {
+  /** Slogan du logo, affiché dans l'étiquette au-dessus du titre */
+  tagline: 'Maintenance & propreté pour entreprises et bureaux',
   title:
     'Notre entreprise est dédiée à la maintenance de vos installations, visant à assurer leurs pérennités et leurs durabilités, tout en améliorant leurs performances et leurs conservations.',
+  /** Partie du titre mise en valeur en vert (doit figurer telle quelle dans `title`) */
+  titleHighlight: 'la maintenance de vos installations',
   subtitle: 'Bureaux, commerces et particuliers\u00a0: des professionnels à votre service.',
+  /** Points forts affichés sous les boutons */
+  highlights: ['Assistance 24/7', 'Intervention rapide', 'Entreprises & particuliers'],
+  /** Métiers de la carte de marque (à droite, sur ordinateur) */
+  trades: [
+    { icon: 'wrench', label: 'Maintenance' },
+    { icon: 'building', label: 'Bureaux' },
+    { icon: 'cleaning', label: 'Propreté' },
+  ],
   background: '/hero_services.gif',
-}
+} as const
 
 export const servicesIntro = {
   eyebrow: 'Services',
