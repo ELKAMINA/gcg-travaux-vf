@@ -20,7 +20,7 @@ export function Marquee({ items, className }: MarqueeProps) {
           <li
             key={`${name}-${i}`}
             aria-hidden={i >= items.length || undefined}
-            className="min-w-32 rounded-lg bg-white px-5 py-2 text-center text-sm font-bold text-brand-500 shadow-sm sm:min-w-40 sm:px-6 sm:text-base"
+            className="min-w-32 rounded-lg bg-white px-5 py-2 text-center text-sm font-bold text-body shadow-sm sm:min-w-40 sm:px-6 sm:text-base"
           >
             {name}
           </li>
