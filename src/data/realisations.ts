@@ -69,15 +69,6 @@ export type PhotoGroup = {
 
 export const photoGroups: PhotoGroup[] = [
   {
-    slug: 'vitrines',
-    label: 'Protection de vitrines',
-    tab: 'Vitrines',
-    category: 'Protection',
-    summary: 'Lors des manifestations',
-    title: 'Protection de vitrines',
-    text: 'Protection de vitrines que nous proposons à nos clients pour les manifestations.',
-  },
-  {
     slug: 'particuliers',
     label: 'Particuliers',
     category: 'Particulier',
@@ -102,6 +93,15 @@ export const photoGroups: PhotoGroup[] = [
     summary: 'Maçonnerie, réseaux et cloisons',
     title: 'Rénovation générale',
     text: 'Montage de murs et de cloisons, reprise de fondations, pose de canalisations : des chantiers menés de bout en bout.',
+  },
+  {
+    slug: 'vitrines',
+    label: 'Protection de vitrines',
+    tab: 'Vitrines',
+    category: 'Protection',
+    summary: 'Lors des manifestations',
+    title: 'Protection de vitrines',
+    text: 'Protection de vitrines que nous proposons à nos clients pour les manifestations.',
   },
 ]
 
