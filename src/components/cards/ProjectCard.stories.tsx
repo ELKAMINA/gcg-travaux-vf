@@ -27,4 +27,6 @@ type Story = StoryObj<typeof meta>
 export const Overlay: Story = {}
 export const OverlayAvecCategorie: Story = { args: { category: 'Rénovation' } }
 export const Classique: Story = { args: { variant: 'classic' } }
-export const ClassiqueAvecCategorie: Story = { args: { variant: 'classic', category: 'Maintenance' } }
+export const ClassiqueAvecCategorie: Story = {
+  args: { variant: 'classic', category: 'Maintenance' },
+}

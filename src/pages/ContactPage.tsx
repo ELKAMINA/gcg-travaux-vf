@@ -57,8 +57,8 @@ export function ContactPage() {
               Parlons de votre projet
             </h1>
             <p className="mt-4 text-lg text-body/80">
-              Maintenance, nettoyage, ou rénovation : décrivez-nous votre besoin, nous
-              vous répondons rapidement avec un devis adapté.
+              Maintenance, nettoyage, ou rénovation : décrivez-nous votre besoin, nous vous
+              répondons rapidement avec un devis adapté.
             </p>
 
             <ul className="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
