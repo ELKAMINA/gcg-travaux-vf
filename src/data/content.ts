@@ -106,7 +106,6 @@ export const clients: { slug: string; name: string; logo?: string; ratio?: numbe
   { slug: 'hoka', name: 'HOKA', logo: '/clients/hoka.png', ratio: 3.609 },
   { slug: 'deckers', name: 'Deckers Brands', logo: '/clients/deckers.png', ratio: 3.556 },
   { slug: 'caixabank', name: 'CaixaBank', logo: '/clients/caixabank.png', ratio: 5.042 },
-  // Logos à venir : en attendant, le nom est affiché en toutes lettres.
-  { slug: 'g-shock', name: 'G-SHOCK' },
-  { slug: 'satisfy', name: 'Satisfy' },
+  { slug: 'g-shock', name: 'G-SHOCK', logo: '/clients/g-shock.png', ratio: 5.892 },
+  { slug: 'satisfy', name: 'Satisfy', logo: '/clients/satisfy.png', ratio: 5.988 },
 ]
