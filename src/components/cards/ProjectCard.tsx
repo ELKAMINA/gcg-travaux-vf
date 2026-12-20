@@ -9,7 +9,7 @@ export type ProjectCardProps = {
   description: string
   /** Photo de couverture. Sans photo, le logo du client (`logo`) est affiché à la place. */
   image?: string
-  logo?: { name: string; logo: string; ratio: number }
+  logo?: { name: string; logo?: string; ratio?: number }
   /** Type de chantier affiché en étiquette (ex. « Rénovation ») */
   category?: string
   href?: string

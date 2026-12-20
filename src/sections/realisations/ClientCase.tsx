@@ -8,8 +8,8 @@ import type { Photo } from '../../lib/photos'
 export type ClientCaseProps = {
   slug: string
   name: string
-  logo: string
-  ratio: number
+  logo?: string
+  ratio?: number
   title?: string
   sector?: string
   description?: string

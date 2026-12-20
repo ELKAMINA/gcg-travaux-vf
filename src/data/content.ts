@@ -94,7 +94,7 @@ export const services: Service[] = [
  * Pour ajouter un client : déposer son logo détouré (PNG transparent) dans public/clients/
  * et indiquer `ratio` = largeur / hauteur de l'image (sert à égaliser les tailles).
  */
-export const clients = [
+export const clients: { slug: string; name: string; logo?: string; ratio?: number }[] = [
   {
     slug: 'sagarbe',
     name: 'Sagarbe Facility Services',
@@ -106,4 +106,7 @@ export const clients = [
   { slug: 'hoka', name: 'HOKA', logo: '/clients/hoka.png', ratio: 3.609 },
   { slug: 'deckers', name: 'Deckers Brands', logo: '/clients/deckers.png', ratio: 3.556 },
   { slug: 'caixabank', name: 'CaixaBank', logo: '/clients/caixabank.png', ratio: 5.042 },
+  // Logos à venir : en attendant, le nom est affiché en toutes lettres.
+  { slug: 'g-shock', name: 'G-SHOCK' },
+  { slug: 'satisfy', name: 'Satisfy' },
 ]

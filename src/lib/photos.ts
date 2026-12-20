@@ -34,6 +34,8 @@ const exampleCounts: Record<string, number> = {
   caixabank: 12,
   particuliers: 14,
   renovation: 6,
+  entretien: 9,
+  vitrines: 6,
 }
 
 function examples(folder: string): string[] {

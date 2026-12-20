@@ -5,10 +5,10 @@ import { ClientLogo } from './ClientLogo'
 export type LogoItem = {
   slug?: string
   name: string
-  /** Logo détouré (PNG transparent) : seule sa forme est utilisée, la couleur vient du texte */
-  logo: string
+  /** Logo détouré (PNG transparent) : seule sa forme est utilisée, la couleur vient du texte. Sans logo : le nom en toutes lettres */
+  logo?: string
   /** Largeur / hauteur du logo détouré, pour égaliser visuellement les tailles */
-  ratio: number
+  ratio?: number
 }
 
 export type LogoMarqueeProps = {
