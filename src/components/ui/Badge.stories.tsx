@@ -16,6 +16,6 @@ export const Solid: Story = {}
 export const AvecPulsation: Story = { args: { pulse: true } }
 export const Soft: Story = { args: { variant: 'soft', children: 'Rénovation' } }
 export const Glass: Story = {
-  args: { variant: 'glass', children: 'Plomberie' },
+  args: { variant: 'glass', children: 'Maintenace' },
   globals: { backgrounds: { value: 'dark' } },
 }

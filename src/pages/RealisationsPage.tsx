@@ -78,7 +78,7 @@ export function RealisationsPage() {
           {totalPhotos > 0 && (
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
               {[
-                { value: works.length, label: 'clients entreprises' },
+                { value: clientWorks.length, label: 'clients entreprises' },
                 { value: totalPhotos, label: 'photos de chantiers' },
                 { value: '24/7', label: 'assistance' },
               ].map((s) => (
@@ -100,21 +100,35 @@ export function RealisationsPage() {
           <p className="py-16 text-center text-lg text-body">Nos photos arrivent très bientôt.</p>
         )}
 
-        {/* Logos : accès direct à chaque client */}
-        {works.length > 0 && (
-          <nav aria-label="Accès direct aux clients" className="mb-10">
+        {/* Logos : tous nos clients entreprises ; lien direct vers ceux qui ont des photos */}
+        {clientWorks.length > 0 && (
+          <nav aria-label="Nos clients entreprises" className="mb-10">
             <ul className="flex flex-wrap justify-center gap-3">
-              {works.map((w) => (
-                <li key={w.slug}>
-                  <SmartLink
-                    href={`#${w.slug}`}
-                    onClick={() => setFilter((f) => (f === 'entreprises' ? f : 'tous'))}
-                    className="flex h-14 w-32 items-center justify-center rounded-2xl border border-line bg-white text-body shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200 hover:text-brand-500 hover:shadow-card focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none sm:w-36"
-                  >
-                    <ClientLogo name={w.name} logo={w.logo} ratio={w.ratio} base="36px" />
-                  </SmartLink>
-                </li>
-              ))}
+              {clientWorks.map((c) => {
+                const tile =
+                  'flex h-14 w-32 items-center justify-center rounded-2xl border border-line bg-white text-body shadow-sm sm:w-36'
+                const logo = <ClientLogo name={c.name} logo={c.logo} ratio={c.ratio} base="36px" />
+                return (
+                  <li key={c.slug}>
+                    {works.some((w) => w.slug === c.slug) ? (
+                      <SmartLink
+                        href={`#${c.slug}`}
+                        onClick={() => setFilter((f) => (f === 'entreprises' ? f : 'tous'))}
+                        className={cn(
+                          tile,
+                          'transition hover:-translate-y-0.5 hover:border-brand-200 hover:text-brand-500 hover:shadow-card focus-visible:ring-4 focus-visible:ring-brand-300/60 focus-visible:outline-none',
+                        )}
+                      >
+                        {logo}
+                      </SmartLink>
+                    ) : (
+                      <span className={tile} title={c.name}>
+                        {logo}
+                      </span>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </nav>
         )}

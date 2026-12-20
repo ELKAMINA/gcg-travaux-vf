@@ -63,7 +63,7 @@ npm run photos
 - Les photos sont détectées automatiquement et triées par nom de fichier (`01.jpg`, `02.jpg`…). La première sert de couverture.
 - `npm run photos` redimensionne (1600 px max) et convertit en WebP : une photo de téléphone de 4 Mo passe à ~200 Ko.
 - Un client sans photo n'apparaît pas sur la page (sur l'accueil, son logo remplace la photo).
-- Pendant `npm run dev` et dans Storybook, des **photos d'exemple** remplissent les dossiers vides. Jamais sur le site en ligne.
+- Un client ou un groupe **sans photos** n'a pas de bloc : seul son logo apparaît (non cliquable) en haut de la page Réalisations.
 
 **Ajouter un client** : logo détouré dans `public/clients/`, une ligne dans `clients` (`src/data/content.ts`),
 un dossier de photos, une ligne dans `clientWorksInfo` (`src/data/realisations.ts`). Secteur et description sont facultatifs.
@@ -101,8 +101,6 @@ Dans Storybook, les stories « Page complète — mobile / tablette » et le sé
 
 ## À faire
 
-- Remplacer les photos d'exemple des projets (`picsum.photos`) et les « Description du projet » dans `src/data/content.ts`.
-- Le bouton « Demander un devis » pointe vers `#contact` (pied de page) : brancher un formulaire ou un lien `mailto:`.
 - `hero_services.gif` pèse 1 Mo : une vidéo MP4/WebM en boucle serait plus légère.
 
 ## Page « Demander un devis » (`/contact`)

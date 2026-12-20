@@ -57,7 +57,7 @@ export function ContactPage() {
               Parlons de votre projet
             </h1>
             <p className="mt-4 text-lg text-body/80">
-              Maintenance, nettoyage, plomberie ou rénovation : décrivez-nous votre besoin, nous
+              Maintenance, nettoyage, ou rénovation : décrivez-nous votre besoin, nous
               vous répondons rapidement avec un devis adapté.
             </p>
 

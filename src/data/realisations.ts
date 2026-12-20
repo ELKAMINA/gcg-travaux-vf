@@ -24,8 +24,7 @@ export const clientWorksInfo: ClientWorkInfo[] = [
   { slug: 'sagarbe', title: 'Travaux de rénovation de bureaux' },
   {
     slug: 'ugg',
-    title:
-      'Travaux de rénovation et révision annuelle de l’installation électrique et des issues de secours',
+    title: 'Fermeture définitive du magasin et remise au propriétaire dans l’état initial',
   },
   {
     slug: 'hoka',
@@ -33,13 +32,17 @@ export const clientWorksInfo: ClientWorkInfo[] = [
       'Travaux de nettoyage des sols avec des machines professionnelles et traitement des sofas',
   },
   { slug: 'caixabank', title: 'Travaux de rénovation des bureaux et des sanitaires' },
+  // Photos à venir : logo affiché en haut de la page, bloc complet dès que le dossier a des photos.
+  { slug: 'bluespace' },
+  { slug: 'g-shock' },
+  { slug: 'satisfy' },
 ]
 
 export const realisationsPage = {
   eyebrow: 'Nos réalisations',
   title: 'Nos travaux réalisés',
   intro:
-    'Maintenance, propreté et petits travaux : découvrez quelques-unes de nos interventions pour les entreprises et les particuliers.',
+    'Maintenance, propreté et petits travaux : découvrez quelques-unes de nos interventions pour les entreprises et les particuliers, notamment des travaux de maintenance tels que le remplacement d’éclairages, les contrôles annuels obligatoires, la protection incendie…',
   cta: {
     title: 'Un projet ou un besoin de maintenance ?',
     text: 'Décrivez-nous votre besoin, nous vous répondons rapidement avec un devis.',
@@ -74,6 +77,15 @@ export const photoGroups: PhotoGroup[] = [
     text: 'Salle de bain, peinture, sols et menuiseries : un appartement rénové de A à Z, avant et après.',
   },
   {
+    slug: 'entretien',
+    label: 'Travaux d’entretien',
+    tab: 'Entretien',
+    category: 'Entretien',
+    summary: 'Éclairage et contrôles électriques',
+    title: 'Travaux d’entretien',
+    text: 'Il s’agit ici de travaux d’entretien en magasin : remplacement des éclairages (rails, projecteurs, spots encastrés) et révision annuelle de l’installation électrique et des issues de secours (tableaux, blocs BAES).',
+  },
+  {
     slug: 'renovation',
     label: 'Rénovation générale',
     tab: 'Rénovation',
@@ -81,6 +93,15 @@ export const photoGroups: PhotoGroup[] = [
     summary: 'Maçonnerie, réseaux et cloisons',
     title: 'Rénovation générale',
     text: 'Montage de murs et de cloisons, reprise de fondations, pose de canalisations : des chantiers menés de bout en bout.',
+  },
+  {
+    slug: 'vitrines',
+    label: 'Protection de vitrines',
+    tab: 'Vitrines',
+    category: 'Protection',
+    summary: 'Lors des manifestations',
+    title: 'Protection de vitrines',
+    text: 'Protection de vitrines que nous proposons à nos clients pour les manifestations.',
   },
 ]
 
