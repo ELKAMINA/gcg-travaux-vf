@@ -40,7 +40,7 @@ export const servicesIntro = {
   eyebrow: 'Services',
   title: 'Services globaux et solutions sur mesure',
   badge: '24/7 • Assistance',
-  text: 'Nous prenons en charge la sécurité incendie, la lutte contre les nuisibles, le maintien de la climatisation, la plomberie et l’électricité. Notre équipe garantit un environnement sûr et fonctionnel pour vos collaborateurs.',
+  text: 'Nous prenons en charge la sécurité incendie, la lutte contre les nuisibles, le maintien de la climatisation, et l’électricité. Notre équipe garantit un environnement sûr et fonctionnel pour vos collaborateurs.',
 }
 
 export type ServiceIcon = 'wrench' | 'cleaning' | 'plumbing' | 'phone'
@@ -66,16 +66,16 @@ export const services: Service[] = [
     key: 'menage',
     title: 'Ménage et maintien des espaces',
     description:
-      'Nous proposons des prestations de nettoyage professionnelles, adaptées aux besoins des entreprises comme des particuliers.',
+      'Nous proposons des prestations de nettoyage professionnelles, adaptées aux besoins des entreprises.',
     icon: 'cleaning',
     image:
       'https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=900&auto=format&fit=crop',
   },
   {
-    key: 'plomberie',
-    title: 'Plomberie',
+    key: 'Rénovations',
+    title: 'Rénovations et protections',
     description:
-      'Nos spécialistes interviennent rapidement pour l’installation, la réparation et l’entretien de vos réseaux sanitaires.',
+      'Nos techniciens, spécialisés dans les interventions multitechniques (tels que protections des vitrines pendant les manifestions..), vous garantiront une prestation de qualité.',
     icon: 'plumbing',
     image: '/plomberie.webp',
   },
