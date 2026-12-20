@@ -86,12 +86,11 @@ export const photoGroups: PhotoGroup[] = [
     text: 'Il s’agit ici de travaux d’entretien en magasin : remplacement des éclairages (rails, projecteurs, spots encastrés) et révision annuelle de l’installation électrique et des issues de secours (tableaux, blocs BAES).',
   },
   {
-    slug: 'renovation',
-    label: 'Rénovation générale',
-    tab: 'Rénovation',
-    category: 'Travaux',
-    summary: 'Maçonnerie, réseaux et cloisons',
-    title: 'Rénovation générale',
+    slug: 'maintenance',
+    label: 'Maintenance',
+    category: 'Maintenance',
+    summary: 'Maçonnerie, cloisons et réseaux',
+    title: 'Maintenance',
     text: 'Montage de murs et de cloisons, reprise de fondations, pose de canalisations : des chantiers menés de bout en bout.',
   },
   {

@@ -108,4 +108,5 @@ export const clients: { slug: string; name: string; logo?: string; ratio?: numbe
   { slug: 'caixabank', name: 'CaixaBank', logo: '/clients/caixabank.png', ratio: 5.042 },
   { slug: 'g-shock', name: 'G-SHOCK', logo: '/clients/g-shock.png', ratio: 5.892 },
   { slug: 'satisfy', name: 'Satisfy', logo: '/clients/satisfy.png', ratio: 5.988 },
+  { slug: 'saucony', name: 'Saucony', logo: '/clients/saucony.png', ratio: 4.176 },
 ]
