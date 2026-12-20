@@ -122,7 +122,7 @@ export function RealisationsPage() {
                         {logo}
                       </SmartLink>
                     ) : (
-                      <span className={tile} title={`${c.name} — photos à venir`}>
+                      <span className={tile} title={c.name}>
                         {logo}
                       </span>
                     )}
