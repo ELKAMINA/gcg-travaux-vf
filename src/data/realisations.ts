@@ -29,7 +29,7 @@ export const clientWorksInfo: ClientWorkInfo[] = [
   {
     slug: 'hoka',
     title:
-      'Travaux de nettoyage des sols avec des machines professionnelles et traitement des sofas',
+      'Travaux de nettoyage des sols avec des machines professionnelles et traitement des canapés',
   },
   { slug: 'caixabank', title: 'Travaux de rénovation des bureaux et des sanitaires' },
   // Photos à venir : logo affiché en haut de la page, bloc complet dès que le dossier a des photos.
